@@ -33,10 +33,11 @@ label,label input,label textarea,.opts .picked{color:var(--ink)}.opts .picked b{
 .planbanner{margin:0 0 16px}.planbanner .each{padding:11px 0}.step{display:grid;grid-template-columns:60px 1fr 126px 108px;gap:15px;align-items:center;padding:14px 0}.step .tag{justify-self:start}.step+.step,.plannote{border-top:1px solid var(--line)}.plannote{padding:12px 0}.step.complete h3{color:var(--good)}.step.complete select{color:var(--good)}.step select{padding:8px}.step p{margin-top:3px}.step a{font-size:14px}.planbanner .each>div:first-child{flex-basis:230px}.planbanner h3{font-size:16px}
 @media(max-width:650px){.step{grid-template-columns:50px minmax(0,1fr) 95px;gap:8px}.step>div{grid-column:2/4}.step select{grid-column:2}.step button,.step select{font-size:13px;padding:7px}.step h3{font-size:15px}.planbanner .each button{width:100%}.step .tag{padding:4px 7px}.toolbar h2{font-size:17px}.planbanner .each>div:first-child{flex-basis:100%}nav{gap:4px}nav select{font-size:12px;padding:5px 2px}nav .plain{padding:4px 2px}.brand{font-size:14px}}
 .learnBox{padding:19px 22px;margin:16px 0;min-width:0}.learnBox>p,.learnBox .box p,.learnBox .analysis p{margin:10px 0;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}.chapters button,.reading aside button{text-align:left;padding:12px;overflow-wrap:anywhere}.reading{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}.reading aside{display:grid;gap:7px;padding:10px}.reading article>p{font-size:17px}.reading article h3{margin-top:14px}.learnBox textarea{min-height:96px;font:16px/1.6 inherit}.examTitle{font-size:19px;margin:22px 0 10px}.learnBox .analysis{margin-bottom:17px}.learnBox h2{font-size:20px}.learnBox .toolbar{margin-bottom:0}.actions{flex-wrap:wrap}@media(max-width:760px){.reading{display:block}.reading aside{display:flex;overflow-x:auto;gap:4px}.reading aside button{white-space:nowrap}.learnBox{padding:14px}.learnBox h2{font-size:17px}.learnBox .row{gap:6px}.chapters{grid-template-columns:1fr}.reading article>p{font-size:16px}.learnBox button{font-size:13px;padding:9px}.learnBox .tag{font-size:11px}.learnBox p{overflow-wrap:anywhere}}
-.guided{border-block:1px solid var(--line);margin:16px 0;padding:16px 0 0}.guided ol{padding-left:28px}.guided li{padding:5px 0 5px 6px;line-height:1.8;overflow-wrap:anywhere}.guided li::marker,summary{color:var(--accent);font-weight:600}.reading article .box,.reading article .analysis{overflow-wrap:anywhere}.reading article{font-size:16px}.reading aside button{text-wrap:wrap}.reading aside button.soft{border:1px solid var(--accent)}@media(max-width:760px){.reading aside button{white-space:nowrap;text-wrap:nowrap}} </style>
+.guided{border-block:1px solid var(--line);margin:16px 0;padding:16px 0 0}.guided ol{padding-left:28px}.guided li{padding:5px 0 5px 6px;line-height:1.8;overflow-wrap:anywhere}.guided li::marker,summary{color:var(--accent);font-weight:600}.reading article .box,.reading article .analysis{overflow-wrap:anywhere}.reading article{font-size:16px}.reading aside button{text-wrap:wrap}.reading aside button.soft{border:1px solid var(--accent)}@media(max-width:760px){.reading aside button{white-space:nowrap;text-wrap:nowrap}} .versionBox{padding:15px 17px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--wash)}.versionBox ul{padding-left:20px;margin-bottom:0}.versionBox h3{font-size:16px}.versionBox a,.releaseLink{font-size:14px;font-weight:600}.versionBox p{margin:9px 0}#compareResult{overflow-wrap:anywhere}#dialog .releaseLink{padding:9px 12px;border-radius:9px;background:var(--light);text-decoration:none}@media(max-width:395px){nav .brand{font-size:13px}nav select{font-size:11px}nav.wrap{gap:3px}nav .plain{font-size:12px;padding:5px 2px}}
+</style>
 <script>function syncTheme(){let t=document.documentElement.dataset.theme;document.documentElement.classList.toggle("themeNight",t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)}syncTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme)</script>
-<header><nav class="wrap"><button class="brand" onclick="home()"><span class="logo">习</span>自考练习室</button><span class="push"></span><span class="muted" id="save"></span><button class="plain" onclick="home()">课程</button><button class="plain" onclick="planPage()">考程</button><button class="plain" onclick="records()">记录</button><button class="plain" onclick="manage()">备份</button><select id="theme" aria-label="界面主题" onchange="theme(this.value)"><option value="auto">跟随系统</option><option value="dark">☾ 黑夜模式</option><option value="light">☀ 浅色模式</option></select></nav></header>
-<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
+<header><nav class="wrap"><button class="brand" onclick="home()"><span class="logo">习</span>自考练习室</button><span class="push"></span><span class="muted" id="save"></span><button class="plain" onclick="home()">课程</button><button class="plain" onclick="planPage()">考程</button><button class="plain" onclick="records()">记录</button><button class="plain" onclick="manage()">备份</button><button class="plain" onclick="versionCenter()">更新</button><select id="theme" aria-label="界面主题" onchange="theme(this.value)"><option value="auto">跟随系统</option><option value="dark">☾ 黑夜模式</option><option value="light">☀ 浅色模式</option></select></nav></header>
+<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.0.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
 <dialog id="library"></dialog><dialog id="zoom"></dialog><dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
 <script>
 
@@ -3447,6 +3448,34 @@ function records(cid=''){
 function courseSelect(id,attr='',any=''){
  return '<select id="subject" aria-label="所属课程" '+attr+'>'+(any?'<option value="">'+any+'</option>':'')+courses().map(c=>'<option value="'+esc(c.id)+'" '+(id===c.id?'selected':'')+'>'+esc(c.id+' '+c.name)+'</option>').join('')+'</select>'
 }
+const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.0.0", "date": "2026-12-15", "notes": ["新增 GitHub 版本中心、离线版本比较与 Windows 更新工具。", "收录 15 门笔试的 75 节教程、5 项实践及 594 道互动题。", "支持考程清单、学习笔记、模拟考试和本地数据备份。"]}
+const repoURL='https://github.com/'+buildInfo.project
+function versionCenter(){
+ const link=(path,title)=>'<a class="releaseLink" target="_blank" rel="noopener noreferrer" href="'+repoURL+path+'">'+title+' ↗</a>'
+ dialog('GitHub 版本更新',
+ '<div class="versionBox">'+row('<h3>当前版本　v'+buildInfo.version+'</h3><small class="push">'+buildInfo.date+'</small>')+'<ul>'+buildInfo.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'+
+ row(link('/releases/latest','查看最新发布')+link('/releases','更新记录')+link('','仓库'))+
+ '<p class="muted">私有仓库需登录有权限的 GitHub 账号。网页不会自动联网或读取登录凭据。</p>'+
+ '<label>比较版本号 · 粘贴发布页上的标签<input id="remoteTag" maxlength="32" autocomplete="off" placeholder="例如 v1.2.0" oninput="compareTag(this.value)"></label><p id="compareResult" role="status"></p>'+
+ '<div class="versionBox"><h3>如何更新</h3><p>先备份学习记录，结束限时考试并关闭网页。</p>'+
+ '<p><b>Git 版</b>　在项目文件夹双击「更新自考练习室.cmd」，自动检查正式版，输入 Y 确认安装。需要 Git 和 Node.js 18 以上。</p>'+
+ '<p><b>ZIP 版</b>　在最新发布页下载 Source code (zip)，解压到新文件夹，打开 index.html，通过「备份」恢复记录。</p></div>'+
+ btn('下载学习数据备份','backup()','solid full'))
+}
+function compareTag(input){
+ const val=input.trim(),el=by('compareResult')
+ el.className='muted'
+ if(!val){el.textContent='';return}
+ const tag=val.replace(/^v/i,'')
+ if(!/^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/.test(tag)){
+ el.textContent='请输入三段数字的正式版标签，例如 v1.2.0。';return
+ }
+ const local=buildInfo.version.split('.').map(Number)
+ const d=tag.split('.').map((s,i)=>Number(s)-local[i]).find(n=>n!==0)||0
+ el.className=d>0?'stat':'muted'
+ el.textContent=d>0?'v'+tag+' 比当前版本新，可按下方步骤更新。':d===0?'输入的版本与本机一致。':'本机版本较新，无需降级。'
+}
+
 function info(){
  dialog('练习室使用说明','<p>考试模式支持自定时长，确认开始后按实际时间倒计时，离开页面期间继续计时。超时会自动交卷，若网页已关闭，下次打开时结算。学习模式可逐题查看解析。</p><p>单选、多选、判断按整题判分，多选需要选全且无错选。填空可列出多种写法，文字或代码未匹配时可人工复核。主观题按参考答案自评，也可导出给我批改。程序不会执行你的代码。</p><p>原有 13013 资料包含 3 套现行课号卷、4 套 00342 旧卷和 2 组公开选题，题干和答案部分改编。另有 21 期旧卷可手动答题。新增 15 门课程精讲、模拟卷和 5 项实践为原创复习资料。各科 20 题为核心考点自测，与正式考试的题型及分值可能不同。随堂练习与对应模拟卷共用题目。</p>'+base.filter(p=>p.url).map(p=>'<p><a target="_blank" rel="noopener" href="'+p.url+'">'+esc(p.title+' · '+p.src)+' ↗</a></p>').join('')+'<p>2026 年第 8 题按标准 C 修正转载参考答案。旧卷的 gets 等写法仅供读题。换设备、换浏览器、移动网页或清除数据前请导出备份。</p>')
 }
