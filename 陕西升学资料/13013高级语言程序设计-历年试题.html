@@ -34,10 +34,10 @@ label,label input,label textarea,.opts .picked{color:var(--ink)}.opts .picked b{
 @media(max-width:650px){.step{grid-template-columns:50px minmax(0,1fr) 95px;gap:8px}.step>div{grid-column:2/4}.step select{grid-column:2}.step button,.step select{font-size:13px;padding:7px}.step h3{font-size:15px}.planbanner .each button{width:100%}.step .tag{padding:4px 7px}.toolbar h2{font-size:17px}.planbanner .each>div:first-child{flex-basis:100%}nav{gap:4px}nav select{font-size:12px;padding:5px 2px}nav .plain{padding:4px 2px}.brand{font-size:14px}}
 .learnBox{padding:19px 22px;margin:16px 0;min-width:0}.learnBox>p,.learnBox .box p,.learnBox .analysis p{margin:10px 0;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}.chapters button,.reading aside button{text-align:left;padding:12px;overflow-wrap:anywhere}.reading{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}.reading aside{display:grid;gap:7px;padding:10px}.reading article>p{font-size:17px}.reading article h3{margin-top:14px}.learnBox textarea{min-height:96px;font:16px/1.6 inherit}.examTitle{font-size:19px;margin:22px 0 10px}.learnBox .analysis{margin-bottom:17px}.learnBox h2{font-size:20px}.learnBox .toolbar{margin-bottom:0}.actions{flex-wrap:wrap}@media(max-width:760px){.reading{display:block}.reading aside{display:flex;overflow-x:auto;gap:4px}.reading aside button{white-space:nowrap}.learnBox{padding:14px}.learnBox h2{font-size:17px}.learnBox .row{gap:6px}.chapters{grid-template-columns:1fr}.reading article>p{font-size:16px}.learnBox button{font-size:13px;padding:9px}.learnBox .tag{font-size:11px}.learnBox p{overflow-wrap:anywhere}}
 .guided{border-block:1px solid var(--line);margin:16px 0;padding:16px 0 0}.guided ol{padding-left:28px}.guided li{padding:5px 0 5px 6px;line-height:1.8;overflow-wrap:anywhere}.guided li::marker,summary{color:var(--accent);font-weight:600}.reading article .box,.reading article .analysis{overflow-wrap:anywhere}.reading article{font-size:16px}.reading aside button{text-wrap:wrap}.reading aside button.soft{border:1px solid var(--accent)}@media(max-width:760px){.reading aside button{white-space:nowrap;text-wrap:nowrap}} .versionBox{padding:15px 17px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--wash)}.versionBox ul{padding-left:20px;margin-bottom:0}.versionBox h3{font-size:16px}.versionBox a,.releaseLink{font-size:14px;font-weight:600}.versionBox p{margin:9px 0}#compareResult{overflow-wrap:anywhere}#dialog .releaseLink{padding:9px 12px;border-radius:9px;background:var(--light);text-decoration:none}@media(max-width:395px){nav .brand{font-size:13px}nav select{font-size:11px}nav.wrap{gap:3px}nav .plain{font-size:12px;padding:5px 2px}}
-</style>
+#updateStatus{margin-top:6px}#directUpdate,#zipDownload{display:block;text-align:center;padding:10px;border-radius:9px;text-decoration:none;margin-top:10px}#releaseText{max-height:180px;overflow:auto;font-size:14px}#verifyZip{font-size:13px;padding:8px}#authBox{margin-bottom:14px}#dialog .tools{align-items:center}#dialog .tools button{font-size:14px;padding:10px 18px}</style>
 <script>function syncTheme(){let t=document.documentElement.dataset.theme;document.documentElement.classList.toggle("themeNight",t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)}syncTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme)</script>
 <header><nav class="wrap"><button class="brand" onclick="home()"><span class="logo">习</span>自考练习室</button><span class="push"></span><span class="muted" id="save"></span><button class="plain" onclick="home()">课程</button><button class="plain" onclick="planPage()">考程</button><button class="plain" onclick="records()">记录</button><button class="plain" onclick="manage()">备份</button><button class="plain" onclick="versionCenter()">更新</button><select id="theme" aria-label="界面主题" onchange="theme(this.value)"><option value="auto">跟随系统</option><option value="dark">☾ 黑夜模式</option><option value="light">☀ 浅色模式</option></select></nav></header>
-<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.0.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
+<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.1.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
 <dialog id="library"></dialog><dialog id="zoom"></dialog><dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
 <script>
 
@@ -3448,32 +3448,97 @@ function records(cid=''){
 function courseSelect(id,attr='',any=''){
  return '<select id="subject" aria-label="所属课程" '+attr+'>'+(any?'<option value="">'+any+'</option>':'')+courses().map(c=>'<option value="'+esc(c.id)+'" '+(id===c.id?'selected':'')+'>'+esc(c.id+' '+c.name)+'</option>').join('')+'</select>'
 }
-const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.0.0", "date": "2026-12-15", "notes": ["新增 GitHub 版本中心、离线版本比较与 Windows 更新工具。", "收录 15 门笔试的 75 节教程、5 项实践及 594 道互动题。", "支持考程清单、学习笔记、模拟考试和本地数据备份。"]}
+const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.1.0", "date": "2026-12-16", "notes": ["在网页内检查 GitHub 最新正式版，查看更新说明和离线包大小。", "支持私有仓库临时只读授权、学习数据备份和下载新版。", "支持在网页内核对已下载的 ZIP 文件是否与发布版本一致。"]}
 const repoURL='https://github.com/'+buildInfo.project
+const releaseAPI='https://api.github.com/repos/'+buildInfo.project+'/releases/latest'
+const tagPattern=/^v(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
+function compareRelease(v){
+ const local=buildInfo.version.split('.').map(Number)
+ return v.slice(1).split('.').map((s,i)=>Number(s)-local[i]).find(n=>n!==0)||0
+}
 function versionCenter(){
  const link=(path,title)=>'<a class="releaseLink" target="_blank" rel="noopener noreferrer" href="'+repoURL+path+'">'+title+' ↗</a>'
- dialog('GitHub 版本更新',
- '<div class="versionBox">'+row('<h3>当前版本　v'+buildInfo.version+'</h3><small class="push">'+buildInfo.date+'</small>')+'<ul>'+buildInfo.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'+
- row(link('/releases/latest','查看最新发布')+link('/releases','更新记录')+link('','仓库'))+
- '<p class="muted">私有仓库需登录有权限的 GitHub 账号。网页不会自动联网或读取登录凭据。</p>'+
- '<label>比较版本号 · 粘贴发布页上的标签<input id="remoteTag" maxlength="32" autocomplete="off" placeholder="例如 v1.2.0" oninput="compareTag(this.value)"></label><p id="compareResult" role="status"></p>'+
- '<div class="versionBox"><h3>如何更新</h3><p>先备份学习记录，结束限时考试并关闭网页。</p>'+
- '<p><b>Git 版</b>　在项目文件夹双击「更新自考练习室.cmd」，自动检查正式版，输入 Y 确认安装。需要 Git 和 Node.js 18 以上。</p>'+
- '<p><b>ZIP 版</b>　在最新发布页下载 Source code (zip)，解压到新文件夹，打开 index.html，通过「备份」恢复记录。</p></div>'+
- btn('下载学习数据备份','backup()','solid full'))
+ dialog('网页更新',
+ '<div class="versionBox">'+row('<h3>当前版本　v'+buildInfo.version+'</h3><small class="push">'+buildInfo.date+'</small>')+
+ '<div id="updateStatus" role="status" aria-live="polite" class="muted">点击检查，获取 GitHub 最新正式版。</div></div>'+
+ '<details id="authBox"><summary>私有仓库授权</summary><p class="muted">私有仓库需使用仅限本项目的 GitHub 细粒度令牌，权限选 Contents 只读。仅发送给 GitHub API，检查后立即清空，不写入备份。也可以直接打开最新发布。</p>'+
+ '<label>临时只读令牌<input type="password" autocomplete="off" spellcheck="false" id="updateToken" maxlength="256" placeholder="仅在本次检查使用"></label></details>'+
+ '<div class="tools">'+btn('检查更新','checkRelease()','solid').replace('<button','<button id="checkReleaseBtn"')+link('/releases/latest','打开最新发布')+'</div>'+
+ '<section id="releaseInfo" hidden></section>'+
+ '<div id="manualUpdate" class="versionBox"><h3>保留学习进度</h3><p class="muted">先结束考试，下载备份并确认已保存。将新版 ZIP 解压到新文件夹，打开 index.html，点「备份」恢复数据。</p>'+
+ btn('下载学习数据备份','backup()','soft full')+'<a id="directUpdate" class="solid full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room-offline.zip">下载最新离线包 ↗</a><p class="muted">直接下载只需在浏览器中登录有权限的 GitHub 账号，无需填写令牌。</p></div>'+
+ '<details><summary>本版内容与离线比较</summary><ul>'+buildInfo.notes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><label>手动输入发布标签<input id="remoteTag" maxlength="32" placeholder="例如 v1.2.0" oninput="compareTag(this.value)"></label><p id="compareResult" role="status"></p>'+link('/releases','更新记录')+'</details>')
+ const d=by('dialog'),secret=by('updateToken')
+ d.scrollTop=0
+ d.addEventListener('close',()=>{secret.value='';secret.controller?.abort()},{once:true})
+ secret.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();checkRelease()}}
 }
-function compareTag(input){
- const val=input.trim(),el=by('compareResult')
- el.className='muted'
- if(!val){el.textContent='';return}
- const tag=val.replace(/^v/i,'')
- if(!/^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/.test(tag)){
- el.textContent='请输入三段数字的正式版标签，例如 v1.2.0。';return
+function compareTag(v){
+ const tag='v'+v.trim().replace(/^v/i,''),el=by('compareResult')
+ if(!v.trim()||!tagPattern.test(tag)){el.textContent=v.trim()?'请输入三段数字的正式版标签。':'';return}
+ const d=compareRelease(tag)
+ el.textContent=d>0?'输入的版本较新。':d===0?'输入的版本与本机一致。':'本机版本较新，无需降级。'
+}
+async function checkRelease(){
+ const b=by('checkReleaseBtn'),status=by('updateStatus'),out=by('releaseInfo'),secret=by('updateToken'),auth=by('authBox')
+ if(!b||b.disabled)return
+ const controller=new AbortController(),headers={Accept:'application/vnd.github+json'}
+ secret.controller=controller
+ if(secret.value.trim())headers.Authorization='Bearer '+secret.value.trim()
+ secret.value='';secret.disabled=true;b.disabled=true;b.textContent='检查中…'
+ out.hidden=true;out.replaceChildren();by('manualUpdate').hidden=false;by('directUpdate').hidden=false
+ status.className='muted';status.textContent='正在获取最新正式版…'
+ const timeout=setTimeout(()=>controller.abort(),15000)
+ try{
+  const response=await fetch(releaseAPI,{headers,signal:controller.signal,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer'})
+  if(!response.ok){
+   if([401,403,404].includes(response.status))auth.open=true
+   const reason={401:'授权未通过，请检查令牌是否有效。',403:'GitHub 限制了本次访问。请检查读取权限或稍后重试。',404:'未能读取私有发布记录。请填写下方只读令牌后重试，或打开最新发布。',429:'请求过于频繁，请稍后重试。'}
+   status.className='err';status.textContent=reason[response.status]||'GitHub 暂时无法响应，请稍后重试。';return
+  }
+  const release=await response.json(),tag=release.tag_name
+  if(typeof tag!=='string'||!tagPattern.test(tag)||release.draft||release.prerelease||!Array.isArray(release.assets)){
+   status.className='err';status.textContent='没有可识别的正式发布，请前往 GitHub 核对。';return
+  }
+  const delta=compareRelease(tag),name='zikao-study-room-'+tag+'-offline.zip'
+  const asset=release.assets.find(a=>(a?.name===name||a?.name==='zikao-study-room-offline.zip')&&a.state==='uploaded'&&Number.isSafeInteger(a.size)&&a.size>0)
+  auth.open=false
+  status.className='stat'
+  status.textContent=(delta>0?'发现新版本 ':delta===0?'已是最新正式版 ':'本机版本领先于最新发布 ')+tag
+  out.hidden=false
+  out.innerHTML='<div class="versionBox"><h3>发布说明　'+tag+'</h3><p class="response" id="releaseText"></p><div id="getPackage"></div></div>'
+  out.querySelector('#releaseText').textContent=String(release.body||'暂无更新说明。').slice(0,3500)
+  const area=out.querySelector('#getPackage')
+  if(delta<0){by('directUpdate').hidden=true;area.textContent='为避免降级，已隐藏旧版下载。';return}
+  if(!asset){area.textContent='发布页尚无完整离线包，可在最新发布中下载 Source code (zip)。';return}
+  by('manualUpdate').hidden=true
+  const downloadURL=repoURL+'/releases/download/'+tag+'/'+asset.name
+  area.innerHTML='<p class="muted">请先结束考试并确认备份已保存。下载需登录 GitHub。解压到新目录后打开 index.html，点「备份」恢复。</p>'+
+   btn('① 备份学习数据','backup()','soft full')+
+   '<a id="zipDownload" class="solid full" target="_blank" rel="noopener noreferrer" href="'+downloadURL+'">② '+(delta>0?'下载新版':'重新下载当前版')+' · '+(asset.size/1048576).toFixed(1)+' MB ↗</a>'
+  if(/^sha256:[0-9a-f]{64}$/i.test(asset.digest)&&window.crypto?.subtle){
+   area.insertAdjacentHTML('beforeend','<label>③ 核验下载包（可选）<input id="verifyZip" type="file" accept=".zip"></label><p role="status" id="zipStatus" class="muted">文件只在本机校验。</p>')
+   area.querySelector('#verifyZip').onchange=e=>verifyReleaseFile(e.target,asset,area.querySelector('#zipStatus'))
+  }
+ }catch{
+  status.className='err'
+  status.textContent=controller.signal.aborted?'检查超时，请稍后重试。':'未能连接 GitHub，可能是网络或浏览器访问限制。可打开最新发布。'
+ }finally{
+  clearTimeout(timeout);delete headers.Authorization;secret.disabled=false;b.disabled=false;b.textContent='再次检查'
  }
- const local=buildInfo.version.split('.').map(Number)
- const d=tag.split('.').map((s,i)=>Number(s)-local[i]).find(n=>n!==0)||0
- el.className=d>0?'stat':'muted'
- el.textContent=d>0?'v'+tag+' 比当前版本新，可按下方步骤更新。':d===0?'输入的版本与本机一致。':'本机版本较新，无需降级。'
+}
+async function verifyReleaseFile(input,asset,status){
+ const f=input.files[0];if(!f)return
+ status.className='muted';status.textContent='正在核对文件…';input.disabled=true
+ try{
+  if(f.size!==asset.size){status.className='err';status.textContent='文件大小不匹配，请重新下载完整离线包。';return}
+  const data=await crypto.subtle.digest('SHA-256',await f.arrayBuffer())
+  const hash=Array.from(new Uint8Array(data),v=>v.toString(16).padStart(2,'0')).join('')
+  const ok='sha256:'+hash===asset.digest.toLowerCase()
+  status.className=ok?'stat':'err'
+  status.textContent=ok?'校验通过。可解压到新目录，打开 index.html 并恢复备份。':'校验不通过。请勿安装，重新下载发布附件。'
+ }catch{status.className='err';status.textContent='文件读取失败，请重新选择。'}
+ finally{input.disabled=false;input.value=''}
 }
 
 function info(){
