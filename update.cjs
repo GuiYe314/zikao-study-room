@@ -1,4 +1,4 @@
-// Run only on request. Git handles authentication outside the browser.
+// Run only on request. Check public release tags on GitHub.
 const { execFileSync } = require('node:child_process')
 const fs = require('node:fs')
 const readline = require('node:readline/promises')
@@ -11,7 +11,7 @@ function compare(a,b) {
   return a.split('.').map((x,i)=>Number(x)-y[i]).find(n=>n!==0)||0
 }
 function git(...args) {
-  return execFileSync('git',['-c','credential.username=GuiYe314',...args],
+  return execFileSync('git',args,
     {cwd:__dirname,encoding:'utf8',timeout:120000,stdio:['ignore','pipe','pipe']}).trim()
 }
 function clean() {
@@ -57,6 +57,6 @@ async function main() {
 }
 main().catch(e=>{
   console.error(e.code==='ENOENT'?'未找到 Git，请安装 Git 或下载 ZIP。':
-    e.cmd?'Git 操作未完成，请检查网络、仓库权限及本地修改。':e.message)
+    e.cmd?'Git 操作未完成，请检查网络、仓库地址及本地修改。':e.message)
   process.exitCode=1
 })
