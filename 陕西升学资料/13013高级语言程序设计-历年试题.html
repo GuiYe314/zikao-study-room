@@ -34,10 +34,37 @@ label,label input,label textarea,.opts .picked{color:var(--ink)}.opts .picked b{
 @media(max-width:650px){.step{grid-template-columns:50px minmax(0,1fr) 95px;gap:8px}.step>div{grid-column:2/4}.step select{grid-column:2}.step button,.step select{font-size:13px;padding:7px}.step h3{font-size:15px}.planbanner .each button{width:100%}.step .tag{padding:4px 7px}.toolbar h2{font-size:17px}.planbanner .each>div:first-child{flex-basis:100%}nav{gap:4px}nav select{font-size:12px;padding:5px 2px}nav .plain{padding:4px 2px}.brand{font-size:14px}}
 .learnBox{padding:19px 22px;margin:16px 0;min-width:0}.learnBox>p,.learnBox .box p,.learnBox .analysis p{margin:10px 0;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}.chapters button,.reading aside button{text-align:left;padding:12px;overflow-wrap:anywhere}.reading{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}.reading aside{display:grid;gap:7px;padding:10px}.reading article>p{font-size:17px}.reading article h3{margin-top:14px}.learnBox textarea{min-height:96px;font:16px/1.6 inherit}.examTitle{font-size:19px;margin:22px 0 10px}.learnBox .analysis{margin-bottom:17px}.learnBox h2{font-size:20px}.learnBox .toolbar{margin-bottom:0}.actions{flex-wrap:wrap}@media(max-width:760px){.reading{display:block}.reading aside{display:flex;overflow-x:auto;gap:4px}.reading aside button{white-space:nowrap}.learnBox{padding:14px}.learnBox h2{font-size:17px}.learnBox .row{gap:6px}.chapters{grid-template-columns:1fr}.reading article>p{font-size:16px}.learnBox button{font-size:13px;padding:9px}.learnBox .tag{font-size:11px}.learnBox p{overflow-wrap:anywhere}}
 .guided{border-block:1px solid var(--line);margin:16px 0;padding:16px 0 0}.guided ol{padding-left:28px}.guided li{padding:5px 0 5px 6px;line-height:1.8;overflow-wrap:anywhere}.guided li::marker,summary{color:var(--accent);font-weight:600}.reading article .box,.reading article .analysis{overflow-wrap:anywhere}.reading article{font-size:16px}.reading aside button{text-wrap:wrap}.reading aside button.soft{border:1px solid var(--accent)}@media(max-width:760px){.reading aside button{white-space:nowrap;text-wrap:nowrap}} .versionBox{padding:15px 17px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--wash)}.versionBox ul{padding-left:20px;margin-bottom:0}.versionBox h3{font-size:16px}.versionBox a,.releaseLink{font-size:14px;font-weight:600}.versionBox p{margin:9px 0}#compareResult{overflow-wrap:anywhere}#dialog .releaseLink{padding:9px 12px;border-radius:9px;background:var(--light);text-decoration:none}@media(max-width:395px){nav .brand{font-size:13px}nav select{font-size:11px}nav.wrap{gap:3px}nav .plain{font-size:12px;padding:5px 2px}}
-#updateStatus{margin-top:6px}#directUpdate,#zipDownload,#directExe,#exeDownload{display:block;text-align:center;padding:10px;border-radius:9px;text-decoration:none;margin-top:10px}#releaseText{max-height:180px;overflow:auto;font-size:14px}#verifyZip{font-size:13px;padding:8px}#dialog .tools{align-items:center}#dialog .tools button{font-size:14px;padding:10px 18px}</style>
+#updateStatus{margin-top:6px}#directUpdate,#zipDownload,#directExe,#exeDownload{display:block;text-align:center;padding:10px;border-radius:9px;text-decoration:none;margin-top:10px}#releaseText{max-height:180px;overflow:auto;font-size:14px}#verifyZip{font-size:13px;padding:8px}#dialog .tools{align-items:center}#dialog .tools button{font-size:14px;padding:10px 18px}body{--accent:#5042d7;--light:#efedff;--ink:#20213e;--muted:#5d637b;--bg:#f6f7fc;--line:#e2e5f0;--wash:#f5f6fc;font-size:16px}
+body,button{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+.themeNight body{--accent:#b8afff;--light:#302e59;--ink:#eeedff;--muted:#b2b9d1;--bg:#101324;--surface:#1a1e35;--line:#303754;--wash:#222741}
+button,a,select,.course{transition:color .18s,background .18s,border-color .18s,box-shadow .18s}button{min-height:44px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.solid,.solid:hover:not(:disabled){background:#5243d9;border-color:#5243d9}.solid:hover:not(:disabled){background:#4231be}
+.wrap{width:min(1200px,93%)}.panel{border-radius:18px;box-shadow:0 4px 12px #22245104}
+nav.wrap{gap:8px;min-height:76px}nav .plain,.brand,.feature button,.subject,.brand .logo,.find{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+nav .brand{font-size:21px;color:var(--ink);font-weight:750}.brand .logo{width:38px;height:38px;color:white;border-radius:12px;background:#5445df}.logo svg,.subject svg{width:23px;height:23px}
+nav .plain{font-size:15px;padding:8px 14px}nav .plain.current{background:var(--light);color:var(--accent)}#theme{margin-left:8px;padding:9px;border-radius:10px}#save{font-size:12px}
+.dash{display:grid;grid-template-columns:1.85fr 1fr;gap:20px;margin:28px 0}
+.feature{position:relative;isolation:isolate;border-radius:20px;color:white;background:radial-gradient(ellipse at 90% 28%,#887cfc,transparent 55%),linear-gradient(115deg,#4030b6,#6555e6);overflow:hidden}
+.feature:after{content:"";position:absolute;inset:-65px -2% auto auto;width:310px;height:310px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 38px #ffffff0a,0 0 0 78px #ffffff09;z-index:-2}
+.lead{padding:29px 0 28px 34px;width:62%}.lead span{font-size:13px;color:#ece9ff;letter-spacing:.7px}.lead h1{margin:10px 0 3px;font-size:clamp(23px,2.3vw,31px);line-height:1.4}.lead p{font-size:15px;color:#eeedff;margin:0 0 22px}.feature .lead button{background:white;color:#4431c8;gap:18px;border:0;padding:10px 22px;border-radius:11px;font-size:15px;box-shadow:0 4px 10px #28136e30}.art{position:absolute;width:42%;height:99%;right:2%;top:0;z-index:-1}
+.overview{padding:22px 26px;display:flex;flex-direction:column}.overview h2{font-size:19px}.overview .plain{padding:0;color:var(--accent);font-size:14px}.summary{display:flex;align-items:center;gap:28px;flex:1}.summaryList{flex:1;font-size:14px}.summaryList .meter{margin:8px 0 16px}.summaryList .meter:last-child{margin-bottom:0}
+.dial{width:122px;height:122px;position:relative;display:grid;place-content:center;text-align:center;background:conic-gradient(var(--accent) var(--pct),var(--light) 0);border-radius:50%}.dial:before{content:"";position:absolute;inset:11px;background:var(--surface);border-radius:50%}.dial>*{position:relative}.dial strong{font:700 28px system-ui}.dial small{font-size:13px;color:var(--muted)}
+.row.shelf h2{font-size:23px}.shelf .muted{font-size:14px}.shelf button{font-size:14px}.row.shelf{margin:22px 0 12px}.find{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 12px;color:var(--muted)}.find input{padding:8px 0;background:none;border:0;width:174px;font:14px system-ui;min-height:42px}
+#filters{padding:0;gap:22px;border:none;background:none;margin:0 0 17px}#filters button{font-size:15px;border-radius:0;padding:6px 2px;background:none;box-shadow:none;border:0;border-bottom:3px solid transparent}#filters button.active{color:var(--accent);border-color:var(--accent)}
+.catalog{gap:18px}.catalog .course,.catalog .course.focus{padding:21px;gap:12px;border:1px solid var(--line)}.course:hover{border-color:var(--accent);box-shadow:0 8px 24px #41378c10}.course .row{gap:11px}.course h3{font-size:18px;margin:2px 0 0}.course p{font-size:14px}.course .tag{border-radius:7px}.course .soft{background:var(--wash);color:var(--accent);border-radius:10px;font-size:14px}.course .soft:hover:not(:disabled){background:var(--light);color:var(--accent)}.subject{border-radius:12px;width:43px;height:43px;color:#5040c3;background:#eeebff}.tone1{color:#1851b8;background:#e1efff}.tone2{color:#a1480b;background:#fff0da}.tone3{color:#087265;background:#dbf7f1}.tone4{color:#aa2e73;background:#ffe5f3}.tone5{color:#395d13;background:#e6f3d8}
+.meter i{background:var(--accent)}.chapters button{padding:14px;border-radius:12px}.learnBox h2,.heading h1{letter-spacing:.3px}.guided li,.qbody{line-height:1.9}.opts button{padding:14px 16px;border-radius:14px}.opts button.picked:not(.bad,.right){background:var(--light)}.opts .picked b,.grid .now:not(.done,.wrong,.wait){background:#5143d9;color:white}.grid button{min-height:34px}dialog{border-radius:20px}
+@media(max-width:1000px){nav .plain{padding:6px 8px}#save{display:none}.dash{grid-template-columns:1.55fr 1fr}.summary{gap:16px}.dial{width:96px;height:96px}.overview{padding:16px}.lead{padding:22px 0 22px 22px}.art{right:0}.shelf .muted{display:none}}
+@media(max-width:850px){.dash{grid-template-columns:1fr;gap:12px;margin:18px 0}.overview{flex-direction:row;align-items:center;gap:16px}.overview>.row{display:block}.summary{gap:20px}.summaryList .meter{margin:2px 0 5px}.overview h2{font-size:16px}nav.wrap{gap:0;justify-content:space-between}nav .brand{font-size:17px}nav .plain{font-size:14px;gap:5px}#theme{max-width:100px;margin:0}.row.shelf{gap:8px}.shelf .soft,.shelf .solid{padding:8px}.art{width:38%;right:3%}}
+@media(max-width:720px){nav.wrap{padding:10px 0 6px;row-gap:6px}nav .plain{order:3;width:19%;padding:5px 0;font-size:13px}nav .push{display:none}nav .brand{width:60%;justify-content:flex-start}.lead h1{font-size:21px}.lead{padding:18px;width:72%;padding-right:0}.lead p,.lead span{font-size:12px}.lead p{margin-bottom:14px}.feature .lead button{padding:8px 14px;font-size:14px}.art{width:35%;right:0;top:9%}.dial{width:78px;height:78px}.dial:before{inset:7px}.dial strong{font-size:20px}.summaryList{font-size:12px}.overview,.summary{gap:12px}.find{order:5;width:100%;margin:0}.find input{flex:1}.row.shelf h2{font-size:19px}.shelf .soft{margin-left:auto}.catalog{grid-template-columns:1fr;gap:12px}.catalog .course,.catalog .course.focus{padding:16px;gap:8px}.course .row{gap:10px}.course h3{font-size:17px}.course .soft{margin:0}#filters{gap:16px;margin-bottom:10px}#filters button{font-size:14px}.subject{width:34px;height:34px}.wrap{width:92%}}
+@media(max-width:390px){nav .plain svg{display:none}.art{width:31%}.summary,.overview{gap:8px}.overview{padding:12px}.summaryList .row{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.periodTitle{margin:20px 0 14px}.periodTitle h2{font-size:18px}.period+.period{border-top:1px solid var(--line);margin-top:26px}.periodTitle small{color:var(--muted)}.periodTitle .tag:first-child{background:var(--light);color:var(--accent);font-size:14px}.period .course .tag{font-size:12px;padding:4px 7px}
+@media(max-width:600px){.periodTitle{gap:7px}.periodTitle h2{font-size:15px}.periodTitle .tag:first-child{font-size:12px}.periodTitle small{font-size:12px}.periodTitle .grey{padding:3px 5px}.periodTitle{margin-top:14px}}
+.begin,.worked{overflow-wrap:anywhere;line-height:1.9;margin:20px 0}.begin{padding:18px 20px;border-radius:14px;background:var(--light)}.begin b,.worked summary{color:var(--accent)}.worked li{padding:6px}.worked li::marker{font-weight:bold;color:var(--accent)}.worked .pitfall{border-left:3px solid var(--yellow);padding:8px 15px;background:var(--wash)}.worked details{margin:12px 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px}.worked summary{cursor:pointer;font-weight:bold}.worked h3{margin:20px 0 10px}
+</style>
 <script>function syncTheme(){let t=document.documentElement.dataset.theme;document.documentElement.classList.toggle("themeNight",t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)}syncTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme)</script>
 <header><nav class="wrap"><button class="brand" onclick="home()"><span class="logo">习</span>自考练习室</button><span class="push"></span><span class="muted" id="save"></span><button class="plain" onclick="home()">课程</button><button class="plain" onclick="planPage()">考程</button><button class="plain" onclick="records()">记录</button><button class="plain" onclick="manage()">备份</button><button class="plain" onclick="versionCenter()">更新</button><select id="theme" aria-label="界面主题" onchange="theme(this.value)"><option value="auto">跟随系统</option><option value="dark">☾ 黑夜模式</option><option value="light">☀ 浅色模式</option></select></nav></header>
-<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.3.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
+<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.4.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
 <dialog id="library"></dialog><dialog id="zoom"></dialog><dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
 <script>
 
@@ -3349,6 +3376,246 @@ function studyModule(id){
  '<div class="chapters">'+us.map(({title},i)=>btn((db.learned?.[id+'_'+i]?'✓ ':'0'+(i+1)+'　')+title,action('lessonPage',id,i),db.learned?.[id+'_'+i]?'done':'')).join('')+'</div>'+
  sub(lab?'先阅读操作要求，再进入实训。请在自己的开发环境中运行代码。':'按编号学习，先跟着步骤推演，再看原理和速记，最后做随堂题。想先测水平，可以直接做下方试卷。')+'</section><h2 class="examTitle">模拟与练习</h2>'
 }
+const foundations={
+ "13005": [
+  [
+   "软件工程研究怎样组织人和工作，持续交付可用、可靠、便于修改的软件。需求回答要解决什么问题，设计回答如何实现，编码把设计写成程序，测试验证结果，维护处理上线后的变化。过程模型安排这些工作先后或反复进行的方式。",
+   "第一次开发怎么选过程模型",
+   "展馆想做预约软件。客户说不清选日期的界面，但要求两个月内先上线个人预约。",
+   "把不确定性分开。界面流程不清楚，先画可以点击的原型，邀请用户试订一次并记录卡点。",
+   "按能独立使用的功能拆分。第一批交付个人预约和取消，第二批交付团队预约，体现增量开发。",
+   "立项还要判断接口能否接通、收益能否覆盖成本、工作人员能否接手，分别对应技术、经济和操作可行性。",
+   "原型可以丢弃。上线的增量必须可用、经过测试。两种方法能在同一个项目中结合。",
+   "如果关键风险是新硬件能否稳定接入，选择什么模型更有依据？",
+   "可选螺旋模型。每轮先明确目标，识别并验证风险，再开发评审。例如先做小范围连续运行测试，再决定是否扩大部署。"
+  ],
+  [
+   "需求是一条可以被检查的约定。先写谁在什么条件下做什么，再写系统应返回什么结果。功能需求规定行为，质量需求规定速度、可靠性等。两个人同时提交请求就是并发场景。",
+   "把一句需求变成可验收的规格",
+   "客户要求“预约要快，不能超卖”。如何写出开发和测试都能执行的要求？",
+   "确定角色和行为。访客选择场次并提交人数，系统校验余量，成功返回预约编号，失败显示原因。",
+   "把质量要求量化。与客户商定示例指标，在 100 个并发用户、持续 10 分钟的测试条件下，95% 的请求在 2 秒内返回结果。",
+   "定义业务约束和验收。余量为 1，两人同时各订 1 个名额，必须恰好一人成功，结束后余量为 0。",
+   "性能指标要写清测量条件和统计口径。防止超卖属于业务规则，单看页面响应速度无法验收。",
+   "如何画出最小数据流图？",
+   "访客是外部实体，预约处理是加工，预约记录是数据存储。访客提交申请给加工，加工读写记录并向访客返回结果。外部实体不直接读写数据存储。"
+  ],
+  [
+   "模块是能承担独立职责的一部分。接口是外部调用它时遵守的约定，包括传什么、得到什么、出错时怎么办。内聚看模块内部的任务是否相关，耦合看模块之间互相依赖多少。",
+   "用一处改动检查模块边界",
+   "一个函数既读表单，又判断余量、写入数据库、发送短信。以后要把短信换成邮件，应该动哪些地方？",
+   "列职责。界面采集输入，预约服务组织业务规则，数据访问模块负责持久化，通知模块负责发送消息。",
+   "确定接口。预约成功后只传递预约编号和必要的收件信息，调用发送通知的统一接口。实现细节留在通知模块内部。",
+   "检验变化范围。换邮件时只改发送实现及其配置，预约规则不用重写。职责更集中体现高内聚，依赖更少体现低耦合。",
+   "只把长函数切成几段仍可能共享大量全局变量。判断设计质量要检查依赖关系。",
+   "通知模块只需要邮箱，却收到含身份证号的整个用户结构，怎样改？",
+   "只传邮箱和必要的消息内容。传递多余的复合结构会形成标记耦合，改为传所需数据有助于降低耦合。"
+  ],
+  [
+   "测试用例至少写明前提、输入、操作和预期结果。黑盒测试根据需求选输入，白盒测试还要查看代码中的分支。把预期行为相同的输入分为一组，选代表值测试，这就是等价类划分。",
+   "从规格推导测试用例",
+   "每次预约人数必须为 1 到 5 的整数，且不超过余量。设计一组能发现边界错误的测试。",
+   "固定余量为 10，只改变人数。有效整数范围为 1 到 5，无效范围为小于 1 或大于 5。",
+   "选取 0、1、2、4、5、6。预期 0 和 6 被拒绝，其余通过。若程序把人数小于等于 5 错写成小于 5，输入 5 就能暴露问题。",
+   "再固定人数为 3，余量依次为 2、3、4。预期失败、成功、成功。补充空输入、小数、文字等输入格式测试。",
+   "每个用例都要写预期结果。同时使两个条件无效，可能只触发第一条检查，掩盖另一处错误。",
+   "如果判断条件为 n>=1 && n<=5，给出使整个判断为真、为假的最少用例。",
+   "例如 3 和 0，分别是真和假。这达到该判断的判定覆盖，尚未验证上界，可补 6 让第二个条件为假。"
+  ],
+  [
+   "工期是从开始到完成的时间。任务必须等另一项完成才能做，叫依赖。可以同时做，叫并行。画图时用箭头表示先后关系，每个任务标持续天数。先从只有两条路径的小图练起。",
+   "并行任务怎样计算总工期",
+   "需求 A 用 2 天。A 后可同时进行界面 B 用 4 天、接口 C 用 6 天。两者都完成才能联调 D，D 用 3 天。资源充足。",
+   "画出两条路径 A→B→D 和 A→C→D。两条路径分别为 2＋4＋3＝9 天和 2＋6＋3＝11 天。",
+   "联调要等待较晚完成的任务，最早第 8 天末开始，项目需要 11 天。关键路径是 A→C→D。",
+   "B 有 2 天机动时间。若只把 B 缩短 1 天，总工期仍为 11 天。想缩短整个项目，需要关注当前关键路径。",
+   "把全部任务持续时间相加会忽略并行关系。存在多条关键路径时，只缩短其中一条未必有效。",
+   "B 延长 3 天会怎样？上线后因浏览器接口变化而修改代码属于哪类维护？",
+   "B 变为 7 天，新路径 A→B→D 长 12 天，总工期延后 1 天。为适应外部环境变化而修改属于适应性维护。"
+  ]
+ ],
+ "13013": [
+  [
+   "程序是一串交给计算机执行的指令。变量可以看成带名字的储物格。int n=7; 声明一个存整数的格子并放入 7，double 可保存带小数的值。分号表示语句结束，= 把右边的结果写到左边，== 才是比较相等。先在纸上算 n=n+1;，新值是 8。",
+   "先判类型，再算表达式",
+   "int a=7, b=2;\ndouble x=a/b, y=(double)a/b;\nint z=a%b;",
+   "从右侧开始。a 和 b 都是 int，7/2 的小数部分被舍弃，结果为整数 3。赋给 x 后得到 3.0。",
+   "计算 y 时，强制转换先把 a 变成 7.0，除法另一侧也转换为浮点数，得到 3.5。",
+   "取余检查。7＝3×2＋1，所以 z＝1。可用 printf(\"%.1f %.1f %d\",x,y,z) 验证输出 3.0 3.5 1。",
+   "把 (double) 写在 (a/b) 前面只能转换已经完成的整数商。除数还必须非零。",
+   "把 a 改为 9、b 改为 4，求 x、y 和 z 的实际值。",
+   "x 为 2.0，y 为 2.25，z 为 1。实际值和 printf 保留几位小数是两个问题。"
+  ],
+  [
+   "if 表示条件成立才做，0 为假，非零为真。for 括号里依次是起点、继续条件、每轮结束的动作。i++ 让 i 增加 1，s+=i 相当于 s=s+i，% 求整除后的余数。先试写出从 1 到 3 的每次 i 值。",
+   "用跟踪表做循环阅读题",
+   "int s=0;\nfor(int i=1;i<=6;i++){\n    if(i%2==0) continue;\n    s+=i;\n    if(s>=4) break;\n}",
+   "在草稿纸写三列 i、执行分支、s。i＝1 是奇数，累加后 s＝1，未触发 break。",
+   "i＝2 满足 continue，跳过本轮剩余语句，for 仍执行 i++。此时 s＝1。",
+   "i＝3 先做加法，s＝4，随后满足 break，立即退出。最终结果为 4，不再检查 i＝4。",
+   "continue 在 while 中跳回条件判断。如果自增只写在被跳过的语句里，可能死循环。",
+   "删掉 break 所在的整行，最后 s 是多少？",
+   "偶数均被跳过，奇数 1、3、5 参与累加，结果为 9。注意 i＝6 仍会检查一次。"
+  ],
+  [
+   "数组像一排连续编号的格子，第一格编号是 0。char 通常存一个字符，双引号包围的字符串末尾还藏着一个值为 0 的结束标记。指针存地址，&a[0] 取第一格的地址，*p 读写 p 所指的格子。",
+   "逐格画出字符数组",
+   "char a[]=\"abc\";\nchar *p=a+1;\np[1]='X';\n// 在声明 a 的同一作用域求 sizeof a 和 strlen(a)",
+   "给数组编号。下标 0、1、2、3 依次装 a、b、c、空字符。数组对象占 4 字节。",
+   "p 指向 a[1]。p[1] 等价于 *(p+1)，对应 a[2]，赋值后数组中的字符串为 abX。",
+   "sizeof a 得到 4，strlen(a) 遇到首个空字符就停止，结果是 3。用 strlen 时包含 string.h。",
+   "函数形参中的 char a[] 会调整为指针，函数内 sizeof a 得到指针大小。不要靠它推断调用方数组长度。",
+   "若把赋值改为 p[0]=0，sizeof a 与 strlen(a) 怎样变化？",
+   "数组仍占 4 字节。下标 1 变成字符串终止符，strlen(a) 为 1。后面的 c 仍在数组里。"
+  ],
+  [
+   "函数接收参数并完成一项工作。调用时传进去的是实参，函数声明中接收数据的是形参。struct 把几项数据放在一起，typedef 给类型取名，void 表示不返回值。先试着把人的姓名和年龄归成一个对象。",
+   "画出形参和实参的关系",
+   "typedef struct { int n; } Box;\nvoid add(Box b, Box *p){\n    b.n+=2; p->n+=3;\n}\n// 调用处\nBox x={5}; add(x,&x);",
+   "调用前画一个方框 x，成员 n 初值为 5。第一个参数复制整个结构体，第二个参数复制 x 的地址。",
+   "进入 add 后，b.n 从 5 变为 7。它属于副本，x.n 仍为 5。",
+   "p->n 等价于 (*p).n，访问原对象。原来的 5 加 3 得 8。函数返回后 b 和 p 的生命周期结束，x.n 保持 8。",
+   "C 传指针依然是按值传递。给 p 重新赋值与通过 p 写入所指对象有不同效果。",
+   "若把第二条语句改成 p->n=b.n+3，结果是什么？",
+   "b.n 已变成 7，原对象被赋值为 7＋3＝10。按语句先后顺序读，不能只把常量加起来。"
+  ],
+  [
+   "本节转入 C++。类定义一类对象共有的数据和操作，对象是类的具体实例。继承让派生类在基类上扩展功能。Base& r=s 表示给对象 s 起一个基类引用名，引用和对象指向同一实例。示例采用 C++11 或更新标准。",
+   "判断虚函数调用哪个版本",
+   "struct Base { virtual int f(){return 1;} };\nstruct Sub: Base { int f() override {return 2;} };\nSub s; Base& r=s; Base b=s;\n// 分别求 r.f() 和 b.f()",
+   "先标静态类型。r 是 Base 引用，绑定到实际的 Sub 对象。f 在基类声明为虚函数。",
+   "沿引用找到动态类型 Sub，匹配覆盖函数，r.f() 得到 2。override 能让编译器检查覆盖关系。",
+   "b 是独立的 Base 对象。复制时发生对象切片，只保留基类子对象，b.f() 返回 1。",
+   "只看到继承就判断动态绑定容易出错。还需看虚函数声明、函数签名以及调用对象的实际类型。",
+   "同时去掉 virtual 和 override，r.f() 的结果如何？",
+   "得到 1。此时通过 Base 引用调用非虚成员函数，按静态类型选择 Base::f。只删 virtual 而保留 override 会编译失败。"
+  ]
+ ],
+ "15043": [
+  [
+   "先把历史题拆成“什么时候、谁做了什么、改变了什么”。主权指国家独立处理内外事务的权力。半殖民地强调主权遭到破坏，半封建强调原有封建经济结构逐步发生变化。两个词分别描述不同方面。",
+   "把年代连成一条因果链",
+   "题目问“为什么把鸦片战争作为中国近代史的开端”，只背 1840 年能答满吗？",
+   "定位事件。1840 年英国发动鸦片战争，1842 年清政府被迫签订《南京条约》。战争爆发和条约签订分别记。",
+   "从条款找影响。割让香港岛损害领土主权，协定关税损害关税自主权，开放通商口岸加深外国商品输入。",
+   "把影响归纳到社会性质。中国逐步成为半殖民地半封建社会，社会主要矛盾和革命任务发生变化。",
+   "“开始沦为”和“完全沦为”对应不同阶段。近代社会性质的变化经历一个过程。",
+   "如果材料只给出割地、五口通商、协定关税，应先定位哪份条约？",
+   "1842 年《南京条约》。五口为广州、厦门、福州、宁波、上海。可按从南向北的地理顺序记忆。"
+  ],
+  [
+   "把“想解决什么”和“打算怎么解决”分开看。学习机器技术、通过变法改制度、用革命建立新政权，是三种不同思路。读人物材料时先圈出办企业、变法、推翻清政府等动作。",
+   "用同一个问题比较三条道路",
+   "遇到办工厂、变法、建立共和国三段材料，怎样把措施与救国主张配对？",
+   "洋务运动以自强、求富为目标，兴办近代企业，学习西方技术，力图维护清朝统治。",
+   "维新派推动 1898 年戊戌变法，主张制度改良。区分维新派的政治理想和百日维新的实际措施。",
+   "革命派以革命手段推翻清王朝，1911 年武昌起义后各省响应，1912 年中华民国成立。",
+   "辛亥革命结束了君主专制制度，未完成反帝反封建的根本任务。区分政治制度的变化与社会性质的变化。",
+   "比较洋务运动和维新运动，怎样写出共同点和差异？",
+   "共同点可写面临民族危机、学习西方、探索救国道路。差异从领导力量、改革范围、政治目标三项分别对应作答。"
+  ],
+  [
+   "用三张卡片复习一段历史。第一张写有哪些社会力量参加，第二张写由谁组织，第三张写采取何种行动。根据地是能够长期开展革命斗争、组织群众并建立政权的地区。",
+   "为什么革命道路发生变化",
+   "把五四运动、中共成立、大革命失败和井冈山根据地放在时间轴上，每个节点旁只写一条变化。",
+   "1919 年五四运动中工人阶级登上政治舞台，促进马克思主义传播及其同中国工人运动结合。",
+   "1921 年中国共产党成立，中国革命有了新的领导力量。分析建党条件时分别写阶级基础、思想基础与组织准备。",
+   "1927 年大革命失败后，南昌起义、秋收起义和井冈山革命根据地的创建，推动探索农村包围城市、武装夺取政权的道路。",
+   "不同事件各有侧重。南昌起义体现独立领导革命战争的开端，井冈山根据地体现革命道路的探索。",
+   "怎样解释为什么要在农村建立根据地？",
+   "联系当时中国政治经济发展不平衡、农村人口众多、中心城市敌人力量强等条件，再说明建立农村根据地能组织群众、积累力量。"
+  ],
+  [
+   "同一历史过程可以分阶段。先画一条从 1931 年到 1945 年的线，再在 1937 年做标记。前段是局部抗战，后段是全民族抗战。题目里的“开始”“全面”“胜利”分别指向不同节点。",
+   "分清战争起点、阶段与结果",
+   "把表述“从全面抗战开始到胜利，中国一共抗战十四年”改准确。",
+   "1931 年九一八事变后，中国人民开始局部抗战。从此计算至 1945 年，通常称十四年抗战。",
+   "1937 年七七事变后进入全民族抗战阶段。到 1945 年约八年。先圈出题干的时间限定词再选年份。",
+   "抗战胜利后，争取和平民主的斗争与解放战争相继展开。1949 年中华人民共和国成立，是后续另一历史节点。",
+   "题目问抗战胜利的原因时，时间轴只能定位。要展开抗日民族统一战线、全民族抗战、中共的中流砥柱作用和国际支持。",
+   "分别写出 1945 年 8 月 15 日、9 月 2 日和 9 月 3 日的含义。",
+   "8 月 15 日日本宣布无条件投降，9 月 2 日正式签署投降书，9 月 3 日为中国人民抗日战争胜利纪念日。"
+  ],
+  [
+   "新中国成立后，恢复经济、建立社会主义基本制度、探索建设道路和实行改革开放各有背景。先把“所有制怎样变化”和“经济怎样运行”分开，前者帮助理解社会主义改造，后者帮助理解经济体制改革。",
+   "用动词区分重要会议",
+   "把建立国家、确立制度、转移工作重点、明确改革目标四张卡片按时间排好。",
+   "1949 年新中国成立。1956 年对农业、手工业和资本主义工商业的社会主义改造基本完成，社会主义基本制度在中国确立。",
+   "1978 年十一届三中全会作出把党和国家工作中心转移到经济建设上来、实行改革开放的历史性决策。",
+   "1992 年党的十四大明确我国经济体制改革的目标是建立社会主义市场经济体制。记忆时把年份和目标一起说。",
+   "“提出目标”和“已经建成”是两种判断。不要把发展过程写成会议当天已完成。",
+   "若题目给出“开启改革开放和社会主义现代化建设新时期”，怎样快速定位？",
+   "抓住“开启”和“改革开放”，对应 1978 年十一届三中全会。再用 1992 年明确市场经济体制改革目标作对照。"
+  ]
+ ],
+ "15044": [
+  [
+   "先分清一件事和你对它的想法。桌子在没人看时仍存在，这叫客观实在。你觉得桌子太低、打算加高，是意识活动。动手加装桌腿是实践。先用“条件、想法、行动”给一段材料分句。",
+   "为什么演练能改变方案",
+   "展厅可用宽度只有 4 米，设计师想放两排各宽 1.5 米的展台并留出 1.5 米过道。如何评价？",
+   "先算条件。需要 4.5 米，场地客观宽度限制方案，体现物质决定意识。",
+   "再说能动性。人可以在头脑中预演不同布局，主动提出改单排或错位布置的方案。",
+   "落回实践。测量、摆放、验证通行效果，把认识转为改造现实的活动。答题时每条原理后紧跟一处材料。",
+   "仅写“意识很重要”缺少通过实践发挥作用和尊重规律两个条件。",
+   "如果设计师只画了新图，展厅就已经变宽了吗？",
+   "没有。新图属于观念成果，实际布局须经施工改变，原有物理宽度仍然制约施工。"
+  ],
+  [
+   "哲学中的矛盾是事物内部或事物之间对立统一的关系。例如画面越细腻往往越耗资源，画质与流畅度相互制约，又共同服务于体验。做题先数清有几组矛盾，再看问的是哪一组还是哪一方面。",
+   "在多组矛盾中抓重点",
+   "一款应用同时有发热、画面模糊和频繁闪退。闪退让测试无法继续，修好后团队开始处理发热。",
+   "列出不同问题。材料讨论多组矛盾之间的地位，先考虑主要矛盾与次要矛盾。",
+   "找支配作用。闪退阻碍其他测试，集中解决它体现抓主要矛盾，同时仍要兼顾画质和温度。",
+   "追踪变化。闪退解决后发热可能成为主要矛盾，说明主次地位在一定条件下可以转化。",
+   "判断“整体利大于弊”通常涉及同一矛盾的两个方面。题干出现“主要”二字并不能直接确定概念。",
+   "为什么要同时讲两点论和重点论？",
+   "两点论要求看到主次双方，重点论要求把力量放在关键处。既避免只看一点，又避免平均用力。"
+  ],
+  [
+   "接触事物得到的颜色、声音、现象属于感性认识。从多次观察中提炼出的概念、判断和规律属于理性认识。把规律用于行动，再用结果检查认识，这就构成一次认识过程。",
+   "认识为什么要反复检验",
+   "三台设备在高温下卡顿。工程师提出温度引起降频的猜想，如何说明认识发展的过程？",
+   "记录温度、频率和帧率的变化，形成感性材料。单凭同时出现还不能推出因果。",
+   "比较不同设备，抽象出“升温触发降频，进而影响帧率”的假说，完成从感性认识到理性认识的飞跃。",
+   "让同一台设备在相同负载下改变散热条件并复测。把理论用于实践，检验、修正假说，完成第二次飞跃。",
+   "读书获得间接经验与实践是认识的最终来源并不冲突。别把多数人的认同当作真理标准。",
+   "更换散热器后只有一台改善，该怎么答？",
+   "保留结论适用的条件，继续排查其他因素。认识受对象复杂性和认识条件限制，需要在实践中反复深化。"
+  ],
+  [
+   "拿做面包举例。谁来做、用什么做、加工什么，帮助你理解生产力。烤箱归谁所有、员工怎样协作、收益怎么分，帮助你理解生产关系。把问题分层，再谈它们如何相互作用。",
+   "用层次分析社会变化",
+   "工厂引入自动化生产线，调整收益分配办法，相关部门随后完善劳动法规。三个变化分别属于什么层面？",
+   "看人与自然的关系。设备、技术和掌握技术的劳动者都与生产力有关，机器不能脱离劳动者单独说明生产力。",
+   "看生产中人与人的关系。生产资料所有制、生产中的地位和相互关系、产品分配关系属于生产关系。",
+   "看制度与观念。劳动法规属于上层建筑。生产关系要适合生产力状况，上层建筑要适合经济基础状况。",
+   "把一部法律直接等同于经济基础会失分。还要区分法律规定和它调整的经济关系。",
+   "材料突出一线工人共同改进设备，可以补充哪条原理？",
+   "人民群众是历史的创造者，是社会物质财富和精神财富的创造者，也是社会变革的决定力量。结合改进设备的过程说明群众的实践作用。"
+  ],
+  [
+   "商品是用来交换的劳动产品。面包能充饥，说明它有使用价值。不同商品能按一定比例交换，背后涉及凝结在商品中的无差别的人类劳动。看题时先区分商品的价值、用货币表现的价格和具体用途。",
+   "价值量和剩余价值分两步算",
+   "某部门同类商品的社会必要劳动时间为 4 小时，甲厂生产一件只用 3 小时。另有工人每天劳动 8 小时，其中必要劳动时间 5 小时。",
+   "先看问题对象。单位商品价值量由社会必要劳动时间决定，本题按 4 小时衡量。甲厂个别耗时较短，具有竞争优势。",
+   "再拆工作日。必要劳动时间用于再生产劳动力价值，剩余劳动时间为 8−5＝3 小时。",
+   "剩余价值率 m′＝m/v＝剩余劳动时间÷必要劳动时间＝3÷5＝60%。分母是可变资本或相应的必要劳动时间。",
+   "3÷8 是剩余劳动占整个工作日的比例。社会必要劳动时间与工作日中的必要劳动时间也不可混用。",
+   "工作日固定 8 小时，必要劳动缩短到 4 小时，新比率是多少？",
+   "剩余劳动变成 4 小时，4÷4＝100%。若源于社会劳动生产率提高使劳动力价值下降，属于相对剩余价值生产。"
+  ]
+ ]
+}
+function workedExample(id,i){
+ const unit=foundations[id]?.[i]
+ if(!unit)return ''
+ const [,title,problem,a,b,c,error,tryIt,answer]=unit
+ return '<section class="worked"><h3>拆题示范 · '+esc(title)+'</h3>'+
+ (id==='13013'?'<pre>'+esc(problem)+'</pre>':'<p class="box">'+esc(problem)+'</p>')+
+ '<ol>'+[a,b,c].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+
+ '<p class="pitfall"><b>易错点　</b>'+esc(error)+'</p><h3>换个条件，自己试试</h3><p>'+esc(tryIt)+'</p>'+
+ '<details><summary>查看答案和推导</summary><p>'+esc(answer)+'</p></details></section>'
+}
 function lessonPage(id,i){
  current=id;page='lesson'
  const units=lessons.get(id),lab=units.length===1,key=id+'_'+i,u=units[i]
@@ -3356,9 +3623,9 @@ function lessonPage(id,i){
  app.innerHTML=row(btn('← 返回课程',action('detail',id),'plain')+tag(id)+btn('速记汇总',action('openNotes',id),'push soft'),'toolbar')+
  head(findCourse(id).name,lab?'自主实践 · 提交操作记录或代码后可对照参考要点评分':'核心考点精讲 · 第 '+(i+1)+' / '+units.length+' 节')+
  '<div class="reading"><aside class="panel learnBox">'+units.map(({title},j)=>btn((db.learned?.[id+'_'+j]?'✓ ':'0'+(j+1)+'　')+title,action('lessonPage',id,j),j===i?'soft':'plain')).join('')+'</aside>'+
- '<article class="panel learnBox"><h2>'+esc(u.title)+'</h2>'+guide(id,i)+'<p>'+esc(u.body)+'</p><div class="box"><b>'+(lab?'测试样例':'例题与应用')+'</b><p>'+esc(u.example)+'</p></div>'+
+ '<article class="panel learnBox"><h2>'+esc(u.title)+'</h2>'+(foundations[id]?'<div class="begin"><b>从零开始</b><p>'+esc(foundations[id][i][0])+'</p></div>':'')+guide(id,i)+'<p>'+esc(u.body)+'</p><div class="box"><b>'+(lab?'测试样例':'例题与应用')+'</b><p>'+esc(u.example)+'</p></div>'+
  '<div class="analysis"><b>速记笔记</b><p>'+esc(u.memo)+'</p></div>'+
- checkSelf(id,i)+(lab?'<h3>操作清单</h3>'+workshops[id][4].map(([title,text],j)=>'<p>'+esc((j+1)+'. '+title+'　'+text)+'</p>').join(''):'')+
+ workedExample(id,i)+checkSelf(id,i)+(lab?'<h3>操作清单</h3>'+workshops[id][4].map(([title,text],j)=>'<p>'+esc((j+1)+'. '+title+'　'+text)+'</p>').join(''):'')+
  '<label>我的笔记 · 自动保存<textarea id="ownNote" placeholder="记录解题思路、易错点或下次要复习的问题…" oninput="writeNote(this.value)">'+esc(db.notebook?.[key]||'')+'</textarea></label>'+
  row(btn(db.learned?.[key]?'✓ 已学完，撤销':'标记学完',action('learnMark',id,i),'soft')+btn((r?'继续':'开始')+(lab?'实训':'随堂练习 · 4 题'),action('drill',id,i),'solid push')+(i+1<units.length?btn('下一节 →',action('lessonPage',id,i+1)):btn('回到试卷',action('detail',id))),'toolbar')+'</article></div>'
  by('ownNote').dataset.key=key;topPage()
@@ -3378,7 +3645,7 @@ function openNotes(id){
 }
 function exportNotes(id){
  const title=id+' '+findCourse(id).name
- saveFile(title+'-复习笔记',[title,...lessons.get(id).map((u,i)=>[u.title,pathText(id,i),u.body,u.example,u.memo,'个人笔记　'+(db.notebook?.[id+'_'+i]||'')].join('\n'))].join('\n\n'))
+ saveFile(title+'-复习笔记',[title,...lessons.get(id).map((u,i)=>[u.title,foundations[id]?.[i]?.[0]||'',pathText(id,i),u.body,u.example,...(foundations[id]?.[i]?.slice(1)||[]),u.memo,'个人笔记　'+(db.notebook?.[id+'_'+i]||'')].join('\n'))].join('\n\n'))
 }
 function courseLink(r){
  const p=getPaper(r.pid)
@@ -3397,20 +3664,76 @@ const topPage=()=>window.scrollTo(0,0)
 const cidRuns=c=>db.runs.filter(r=>!c||getPaper(r.pid).cid===c)
 const sumQ=list=>list.reduce((a,p)=>a+p.qs.length,0)
 const countDone=r=>r.ids.filter(i=>complete(r,i)).length
+const studyArt=`<svg class="art" aria-hidden="true" viewBox="0 0 320 230" fill="none">
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b6c6ff"/></linearGradient><linearGradient id="cap"><stop stop-color="#2a247a"/><stop offset=".64" stop-color="#131052"/><stop offset="1" stop-color="#4335ac"/></linearGradient></defs>
+<ellipse cx="167" cy="202" rx="116" ry="13" fill="#312589" opacity=".35"/>
+<g transform="translate(8 7)">
+<path d="m45 149 119-34 95 43q9 5 0 11l-117 37q-9 3-17-1l-80-39q-14-7 0-17" fill="#292580"/>
+<path d="m43 143 88 40 125-35v16l-121 37-92-43z" fill="url(#paper)"/><path d="m40 141 122-35 102 41-130 42z" fill="#98ccff"/><path d="m40 141 94 48v16l-94-44q-9-9 0-20" fill="#28aeca"/>
+<path d="m63 126 111-32 85 37v17l-111 34-85-37q-12-9 0-19" fill="#ac5526"/><path d="m65 127 87 37 101-33v13l-103 33-85-36" fill="#fff2de"/>
+<path d="m57 124 111-32 95 37-115 40z" fill="#ffd483"/><path d="m57 124 91 43v15l-91-41q-9-7 0-17" fill="#ffa134"/>
+<path d="m203 147 18-6v37l-10-4-8 9z" fill="#fa6036"/>
+<path d="m32 104 128-32 90 34v18l-126 40-92-43q-9-8 0-17" fill="#302582"/><path d="m122 143 123-36v14l-123 39z" fill="url(#paper)"/>
+<path d="m29 102 124-31 102 33-132 45z" fill="#a8a2ff"/><path d="m29 102 94 45v17l-94-44q-9-8 0-18" fill="#6250e2"/>
+<path d="M92 69v39q60 48 128-4V67" fill="url(#cap)"/><path d="m39 64 113-43 124 41v7l-119 49L39 70" fill="#161153"/>
+<path d="m39 64 113-43 124 41-119 49z" fill="#302e87"/><path d="m39 64 113-43 124 41-119 49z" stroke="#b5baff" stroke-width="1.5"/>
+<path d="m156 64 90 17v33" stroke="#ffcb56" stroke-width="4"/><ellipse cx="155" cy="63" rx="10" ry="5" fill="#ffe396"/><path d="m246 103-8 32q8 4 16 0z" fill="#ffb445"/><circle cx="246" cy="106" r="5" fill="#ffe086"/>
+</g><path d="m58 18 4 14 14 4-14 4-4 14-4-14-14-4 14-4zM282 119l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="#ffd880"/><circle cx="251" cy="27" r="5" stroke="white" stroke-width="2"/><path d="m23 161 14 14m-14 0 14-14" stroke="#bfe1ff" stroke-width="3"/></svg>`
+const strokes={
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ date:'M5 5h14q2 0 2 2v13H3V7q0-2 2-2M7 3v4m10-4v4M3 10h18m-14 5h2m4 0h3',
+ time:'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2',
+ save:'M7 18a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8M12 21V11m-4 4 4-4 4 4',
+ sync:'M3 10a9 9 0 0 1 17-3l1 3m0-6v6h-6m6 4a9 9 0 0 1-17 3l-1-3m0 6v-6h6',
+ code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+ history:'m2 8 10-5 10 5H2m3 3v6m5-6v6m4-6v6m5-6v6M2 20h20',
+ layer:'m2 8 10-5 10 5-10 5zm0 4 10 5 10-5M2 16l10 5 10-5',
+ math:'M4 7h6M7 4v6m7-3h6M4 15l6 6m0-6-6 6m10-5h6m-6 4h6',
+ cpu:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+ search:'M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0m-2 5 6 6',
+ arrow:'M4 12h16m-6-6 6 6-6 6'
+}
+function symbol(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+strokes[key]+'"/></svg>'}
+document.querySelector('.brand .logo').innerHTML=symbol('book')
+document.querySelectorAll('nav .plain').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',symbol(['book','date','time','save','sync'][i])))
+new MutationObserver(()=>document.querySelectorAll('nav .plain').forEach((el,i)=>el.classList.toggle('current',i===(page==='plan'?1:page==='records'?2:0)))).observe(app,{childList:true})
+function dashboard(){
+ const c=catalog.find(x=>!passed(x.id)&&notesProgress(x.id)<lessons.get(x.id).length)||catalog[0]
+ const i=Math.max(0,lessons.get(c.id).findIndex((_,i)=>!db.learned?.[c.id+'_'+i]))
+ const count=tally(0,20),pct=count*5
+ return '<div class="dash"><section class="feature"><div class="lead"><span>080901　/　计算机科学与技术</span><h1>'+esc(c.name)+'</h1><p>第 '+(i+1)+' 节　'+esc(lessons.get(c.id)[i].title)+'</p><button onclick="'+esc(action('lessonPage',c.id,i))+'">'+(notesProgress(c.id)?'继续学习':'开始学习')+symbol('arrow')+'</button></div>'+studyArt+'</section>'+
+ '<section class="overview panel">'+row('<h2>考试进度</h2>'+btn('查看考程 →','planPage()','push plain'))+
+ '<div class="summary"><div class="dial" style="--pct:'+pct+'%"><strong>'+pct+'%</strong><small>已通过</small></div><div class="summaryList">'+[['笔试',tally(0,15),15],['实践',tally(15,20),5]].map(([t,n,max])=>row(t+'<b class="push">'+n+' / '+max+'</b>')+'<div class="meter"><i style="width:'+n*100/max+'%"></i></div>').join('')+'</div></div></section></div>'
+}
+function courseIcon(id){
+ const index=catalog.findIndex(c=>c.id===id),key=['book','code','history','layer','math','layer','cpu','book','code','layer','cpu','code','math','cpu','history'][index]||'code'
+ return '<span class="subject tone'+Math.abs(index%6)+'">'+symbol(key)+'</span>'
+}
+
 function home(){
  page='home';current='';let all=pool(),live=db.runs.filter(active)
- app.innerHTML='<div class="intro"><div><small>080901　/　计算机科学与技术</small><h1>我的自考课程</h1><p>先学知识点，再用限时模拟检验掌握情况。</p></div><div class="stats">'+[[courses().length,'门课程'],[new Set(all.map(p=>p.cid)).size,'门可练习'],[sumQ(all),'道互动题'],[db.runs.length-live.length,'次交卷']].map(([n,t])=>'<div><b>'+n+'</b><small>'+t+'</small></div>').join('')+'</div></div>'+
- planSummary()+(live.length?'<section id="status" class="panel list">'+live.slice(0,3).map(runLine).join('')+(live.length>3?btn('查看全部进行中的练习','records()','plain'):'')+'</section>':'')+
- row('<div id="filters" class="tabs"></div><span class="push"></span><input aria-label="搜索课程" type="search" placeholder="课程名称或代码" value="'+esc(filter)+'" oninput="filter=this.value;cards()">'+btn('＋ 新增课程','newCourse()','soft')+btn('导入试卷','importer()','solid'),'toolbar')+
- '<div class="catalog" id="cards"></div><p class="muted" style="margin:20px 0">课程按个人备考计划预设。实践项目单列，Java 实践安排待主考院校确认。课程和模拟卷均可离线学习，也可自行导入试卷。</p>'
+ app.innerHTML=dashboard()+(live.length?'<section id="status" class="panel list">'+live.slice(0,3).map(runLine).join('')+(live.length>3?btn('查看全部进行中的练习','records()','plain'):'')+'</section>':'')+
+ row('<h2>我的课程</h2><span class="muted">'+courses().length+' 门课程　·　'+sumQ(all)+' 道题</span><label class="find push">'+symbol('search')+'<input aria-label="搜索课程" type="search" placeholder="搜索课程名称或代码" value="'+esc(filter)+'" oninput="filter=this.value;cards()"></label>'+btn('＋ 新增课程','newCourse()','soft')+btn('导入试卷','importer()','solid'),'shelf')+
+ '<div id="filters" class="tabs"></div>'+
+ '<div id="cards"></div><p class="muted" style="margin:20px 0">课程按个人备考计划预设。实践项目单列，Java 实践安排待主考院校确认。课程和模拟卷均可离线学习，也可自行导入试卷。</p>'
  cards();topPage()
 }
 function cards(){
  by('filters').innerHTML=['全部','首考四门','已有题库','实践'].map(s=>btn(s,action('filterTab',s),s===tab?'active':'')).join('')
- by('cards').innerHTML=courses().map(c=>{
- let list=pool().filter(p=>p.cid===c.id),runs=cidRuns(c.id),last=runs.find(r=>r.end&&isExam(r)),ready=list.length>0
+ const groups=periods.map(([label,memo,start,dates,slots],i)=>({
+  name:'第 '+(i+1)+' 考期',label,status:dates?'拟报':'预排',items:catalog.slice(start,start+slots.length),
+  times:slots.map(a=>dates?dates[Math.floor(a/2)].split(' ').slice(0,4).join('')+(a%2?' 下午':' 上午'):['周六上午','周六下午','周日上午','周日下午'][a])
+ }))
+ groups.push({name:'实践',label:'实践考核',status:'另行安排',items:catalog.slice(15)},{name:'自选',label:'自建课程',items:db.custom})
+ by('cards').innerHTML=groups.map(g=>{
+ const html=g.items.map((c,j)=>{
+ const list=pool().filter(p=>p.cid===c.id),last=cidRuns(c.id).find(r=>r.end&&isExam(r)),ready=list.length>0
  if((tab!=='全部'&&(tab==='已有题库'?!ready:c.group!==tab))||!(c.id+c.name).toLowerCase().includes(filter.toLowerCase().trim()))return ''
- return '<article class="panel course '+(c.group==='首考四门'?'focus':'')+'">'+row('<span class="code">'+esc(c.id)+'</span>'+tag(c.group,'push '+(ready?'':'grey')))+'<h3>'+esc(c.name)+'</h3>'+sub(ready?list.length+' 份 · '+sumQ(list)+' 题'+(last?' · 上次模拟 '+scoreText(last):lessons.has(c.id)?' · 已学 '+notesProgress(c.id)+'/'+lessons.get(c.id).length:''):c.group==='实践'?'可导入实操任务':'待添加试卷')+btn(ready?'课程与题库　→':'添加试卷',action(ready?'detail':'importer',c.id),ready?'soft':'')+'</article>'
+ const label=g.times?.[j]||c.group
+ return '<article class="panel course">'+row(courseIcon(c.id)+'<span class="code">'+esc(c.id)+'</span>'+tag(passed(c.id)?'已通过':label,'push '+(passed(c.id)?'done':'')))+'<h3>'+esc(c.name)+'</h3>'+sub(ready?list.length+' 份 · '+sumQ(list)+' 题'+(last?' · 上次模拟 '+scoreText(last):lessons.has(c.id)?' · 已学 '+notesProgress(c.id)+'/'+lessons.get(c.id).length:''):c.group==='实践'?'可导入实操任务':'待添加试卷')+btn(ready?'课程与题库　→':'添加试卷',action(ready?'detail':'importer',c.id),ready?'soft':'')+'</article>'
+ }).join('')
+ if(!html)return ''
+ return '<section class="period">'+row(tag(g.name)+'<h2>'+g.label+'</h2>'+(g.status?tag(g.status,'grey')+'<small class="push">已通过 '+g.items.filter(c=>passed(c.id)).length+' / '+g.items.length+'</small>':''),'periodTitle')+'<div class="catalog">'+html+'</div></section>'
  }).join('')||sub('没有匹配的课程，试试切换分组或清空搜索。')
 }
 function filterTab(s){tab=s;cards()}
@@ -3448,7 +3771,7 @@ function records(cid=''){
 function courseSelect(id,attr='',any=''){
  return '<select id="subject" aria-label="所属课程" '+attr+'>'+(any?'<option value="">'+any+'</option>':'')+courses().map(c=>'<option value="'+esc(c.id)+'" '+(id===c.id?'selected':'')+'>'+esc(c.id+' '+c.name)+'</option>').join('')+'</select>'
 }
-const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.3.0", "date": "2026-12-16", "notes": ["Windows 用户下载 zikao-study-room.exe，双击即可在默认浏览器离线使用，无需安装。", "网页更新窗口支持下载 Windows 版和完整资料 ZIP，并可在本机校验文件。", "切换版本或浏览器前，请先备份学习数据。"]}
+const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.4.0", "date": "2026-12-16", "notes": ["首页按五个考期排列，首考四门新增 20 节零基础讲解、拆题示范和变式自测。", "网页版自动缓存练习室和配套资料，更新完成后重新打开即可生效。", "Windows 启动器默认打开网页版，按住 Shift 启动可访问本地旧记录。首次切换请从备份恢复。"]}
 const repoURL='https://github.com/'+buildInfo.project
 const releaseAPI='https://api.github.com/repos/'+buildInfo.project+'/releases/latest'
 const tagPattern=/^v(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
@@ -3456,16 +3779,41 @@ function compareRelease(v){
  const local=buildInfo.version.split('.').map(Number)
  return v.slice(1).split('.').map((s,i)=>Number(s)-local[i]).find(n=>n!==0)||0
 }
+let webStatus='本地离线版 · 需手动下载新版'
+const onlineRoom=location.protocol==='https:'||location.hostname==='localhost'
+function setWebStatus(s){webStatus=s;if(by('webStatus'))by('webStatus').textContent=s}
+if(onlineRoom&&'serviceWorker' in navigator){
+ setWebStatus('正在检查网页和资料更新…')
+ const sw=navigator.serviceWorker
+ let had=!!sw.controller
+ sw.addEventListener('controllerchange',()=>{
+  setWebStatus(had?'新版已就绪，结束答题后重新打开即可。':'网页和资料已保存，可离线使用。')
+  had=true
+ })
+ sw.register('../sw.js',{updateViaCache:'none'}).then(reg=>{
+  function watch(){
+   const task=reg.installing
+   if(!task)return
+   setWebStatus('正在同步网页、题库与配套资料…')
+   task.addEventListener('statechange',()=>{if(task.state==='redundant')setWebStatus('同步未完成，下次联网时重试。')})
+  }
+  if(reg.active)setWebStatus('已启用自动更新，可离线学习。')
+  watch();reg.addEventListener('updatefound',watch)
+  window.addEventListener('online',()=>reg.update().catch(()=>{}))
+ }).catch(()=>setWebStatus('无法开启自动更新。请检查网络和浏览器权限。'))
+}
+
 function versionCenter(){
  const link=(path,title)=>'<a class="releaseLink" target="_blank" rel="noopener noreferrer" href="'+repoURL+path+'">'+title+' ↗</a>'
  dialog('网页更新',
+ '<p class="muted" id="webStatus" role="status">'+esc(webStatus)+'</p>'+
  '<div class="versionBox">'+row('<h3>当前版本　v'+buildInfo.version+'</h3><small class="push">'+buildInfo.date+'</small>')+
  '<div id="updateStatus" role="status" aria-live="polite" class="muted">无需登录 GitHub，即可检查更新和下载。</div></div>'+
  '<div class="tools">'+btn('检查更新','checkRelease()','solid').replace('<button','<button id="checkReleaseBtn"')+link('/releases/latest','打开最新发布')+'</div>'+
  '<section id="releaseInfo" hidden></section>'+
- '<div id="manualUpdate" class="versionBox"><h3>保留学习进度</h3><p class="muted">先结束考试，下载备份并确认已保存。Windows 版下载后双击 EXE。使用 ZIP 时请先解压，再打开 index.html。需要时点「备份」恢复数据。</p>'+
+ '<div id="manualUpdate" class="versionBox"><h3>保留学习进度</h3><p class="muted">网页版自动更新。首次从本地版切换，请先导出备份，再在网页版点「备份」恢复。ZIP 版需手动下载并解压。</p>'+
  btn('下载学习数据备份','backup()','soft full')+'<a id="directExe" class="solid full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room.exe">下载 Windows 版 · EXE ↗</a><a id="directUpdate" class="soft full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room-offline.zip">下载完整资料 · ZIP ↗</a><p class="muted">即使检查更新受限，也可以直接下载。</p></div>'+
- '<details><summary>本版内容与离线比较</summary><ul>'+buildInfo.notes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><label>手动输入发布标签<input id="remoteTag" maxlength="32" placeholder="例如 v1.4.0" oninput="compareTag(this.value)"></label><p id="compareResult" role="status"></p>'+link('/releases','更新记录')+'</details>')
+ '<details><summary>本版内容与离线比较</summary><ul>'+buildInfo.notes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><label>手动输入发布标签<input id="remoteTag" maxlength="32" placeholder="例如 v1.5.0" oninput="compareTag(this.value)"></label><p id="compareResult" role="status"></p>'+link('/releases','更新记录')+'</details>')
  const d=by('dialog'),button=by('checkReleaseBtn')
  d.scrollTop=0
  d.addEventListener('close',()=>button.controller?.abort(),{once:true})

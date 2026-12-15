@@ -2,11 +2,13 @@
 
 陕西自考计算机科学与技术（080901）个人备考项目，包含离线刷题网页、考试清单和升学资料。
 
-## Windows 一键启动
+## 自动更新版
 
-[下载自考练习室 EXE](https://github.com/GuiYe314/zikao-study-room/releases/latest/download/zikao-study-room.exe)，双击即可用默认浏览器打开，无需安装。适用于带 .NET Framework 4.5 或更新版本的 Windows 10/11。程序未做代码签名，Windows 可能提示未知发布者。
+[直接进入练习室](https://guiye314.github.io/zikao-study-room/) 或 [下载 Windows 启动器](https://github.com/GuiYe314/zikao-study-room/releases/latest/download/zikao-study-room.exe)。双击 EXE 打开网页版，首次需联网。Windows 版未做代码签名。请使用 Chrome 或 Edge，点「更新」查看离线准备情况。网页版会自动检查并缓存整套网页、试卷和配套资料。新版本校验通过后自动切换缓存，重新打开生效，正在作答的页面不会强制刷新。启动器自身、手动下载的文件和 ZIP 版需要手动更新。
 
-每次启动会将网页、学习卡、课表和日历写入 %LOCALAPPDATA%\\ZikaoStudyRoom。答题记录保存在浏览器里。请先备份再更换浏览器或版本。更新时下载新版 EXE，关闭旧网页后双击新版即可。完整升学资料另见 ZIP。
+旧版记录保存在本地文件对应的浏览器空间。迁移时可在旧版导出备份，或按住 Shift 双击新版 EXE 打开本地模式，点击「备份」导出，再在网页版恢复。浏览器数据被清除后需重新联网并导入备份。
+
+首页按五个考期、实践分组。首考的 15044、13013、15043、13005 每门五节，新增零基础讲解、拆题步骤、易错点和变式自测。其他课程保留原内容。
 
 ## 打开网页
 
@@ -25,7 +27,7 @@
 
 Git 克隆版可在备份并关闭网页后，双击 Windows 下的「更新自考练习室.cmd」，输入 Y 确认安装。需要 Git 和 Node.js 18 或以上。仅检查版本可在项目目录运行 `node update.cjs --check`。本地有修改、分支分歧或版本不匹配时会停止更新。
 
-维护时同步修改 version.json 和主程序内的 buildInfo，并将同一提交发布为对应的 v主版本.次版本.修订号 标签。Windows 下使用 Python 3 运行 python windows/build.py，将生成的「自考练习室.exe」以 zikao-study-room.exe 的名字上传。每次发布还需上传名为 `zikao-study-room-offline.zip` 的附件，供网页直接下载。更新工具仅识别三段数字的稳定版。
+维护时先暂存网页和资料，运行 python windows/web_assets.py 生成缓存清单，随本次更新提交 sw.js。同步修改 version.json 和主程序内的 buildInfo，并将同一提交发布为对应的 v主版本.次版本.修订号 标签。Windows 下使用 Python 3 运行 python windows/build.py，将生成的「自考练习室.exe」以 zikao-study-room.exe 的名字上传。每次发布还需上传名为 `zikao-study-room-offline.zip` 的附件，供网页直接下载。更新工具仅识别三段数字的稳定版。
 
 ## 从入门到应用
 

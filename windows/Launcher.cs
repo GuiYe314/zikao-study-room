@@ -15,6 +15,14 @@ internal static class Launcher
     {
         try
         {
+            // Shift keeps the offline copy and its existing file:// data accessible.
+            if ((Control.ModifierKeys & Keys.Shift) == 0)
+            {
+                Process.Start(new ProcessStartInfo("https://guiye314.github.io/zikao-study-room/") {
+                    UseShellExecute = true
+                });
+                return 0;
+            }
             string folder = Path.Combine(Environment.GetFolderPath(
                 Environment.SpecialFolder.LocalApplicationData), "ZikaoStudyRoom");
             Directory.CreateDirectory(folder);
