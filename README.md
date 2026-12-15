@@ -2,6 +2,12 @@
 
 陕西自考计算机科学与技术（080901）个人备考项目，包含离线刷题网页、考试清单和升学资料。
 
+## Windows 一键启动
+
+[下载自考练习室 EXE](https://github.com/GuiYe314/zikao-study-room/releases/latest/download/zikao-study-room.exe)，双击即可用默认浏览器打开，无需安装。适用于带 .NET Framework 4.5 或更新版本的 Windows 10/11。程序未做代码签名，Windows 可能提示未知发布者。
+
+每次启动会将网页、学习卡、课表和日历写入 %LOCALAPPDATA%\\ZikaoStudyRoom。答题记录保存在浏览器里。请先备份再更换浏览器或版本。更新时下载新版 EXE，关闭旧网页后双击新版即可。完整升学资料另见 ZIP。
+
 ## 打开网页
 
 [直接下载最新离线包](https://github.com/GuiYe314/zikao-study-room/releases/latest/download/zikao-study-room-offline.zip)，无需登录 GitHub。完整解压后用 Chrome 或 Edge 打开根目录的 **index.html**。也可以直接打开 [主程序](陕西升学资料/13013高级语言程序设计-历年试题.html)。为兼容原有答题记录，主程序沿用早期文件名。
@@ -15,11 +21,11 @@
 
 1. 点网页顶部「更新」→「检查更新」，查看版本和发布说明。无需账号。若 GitHub 限制检查频率，仍可点「下载最新离线包」。
 2. 结束限时考试，点击「备份学习数据」，确认备份文件已保存。个人笔记、答题记录和导入的试卷只保存在本机，请勿将备份上传到公开仓库。
-3. 下载新版 ZIP。检查成功且提供 SHA-256 摘要时，可在更新窗口选择下载的文件，在本机校验。将 ZIP 解压到新目录，打开 index.html，点「备份」恢复数据。浏览器不会自动改写旧文件。
+3. Windows 版下载新版 EXE，双击打开。其他平台下载新版 ZIP。检查成功且提供 SHA-256 摘要时，可在更新窗口选择下载的文件，在本机校验。将 ZIP 解压到新目录，打开 index.html，点「备份」恢复数据。浏览器不会自动改写旧文件。
 
 Git 克隆版可在备份并关闭网页后，双击 Windows 下的「更新自考练习室.cmd」，输入 Y 确认安装。需要 Git 和 Node.js 18 或以上。仅检查版本可在项目目录运行 `node update.cjs --check`。本地有修改、分支分歧或版本不匹配时会停止更新。
 
-维护时同步修改 version.json 和主程序内的 buildInfo，并将同一提交发布为对应的 v主版本.次版本.修订号 标签。每次发布需上传名为 `zikao-study-room-offline.zip` 的附件，供网页直接下载。更新工具仅识别三段数字的稳定版。
+维护时同步修改 version.json 和主程序内的 buildInfo，并将同一提交发布为对应的 v主版本.次版本.修订号 标签。Windows 下使用 Python 3 运行 python windows/build.py，将生成的「自考练习室.exe」以 zikao-study-room.exe 的名字上传。每次发布还需上传名为 `zikao-study-room-offline.zip` 的附件，供网页直接下载。更新工具仅识别三段数字的稳定版。
 
 ## 从入门到应用
 
