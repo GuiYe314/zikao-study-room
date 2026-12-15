@@ -14,7 +14,7 @@ compiler = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework/v4.0.30319/
 with tempfile.TemporaryDirectory() as work:
     folder = Path(work)
     with zipfile.ZipFile(folder / "room.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-        for name in ("13013高级语言程序设计-16周学习卡.html", "2027陕西自考课程安排.pdf",
+        for name in ("sql-wasm-inline.js", "textbooks.js", "sql.js-LICENSE.txt", "13013高级语言程序设计-16周学习卡.html", "2027陕西自考课程安排.pdf",
                      "陕西自考080901-2027考程与提醒.ics"):
             archive.write(source / name, name)
         archive.write(source / "13013高级语言程序设计-历年试题.html", "index.html")

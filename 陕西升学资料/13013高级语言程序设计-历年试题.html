@@ -61,11 +61,15 @@ nav .plain{font-size:15px;padding:8px 14px}nav .plain.current{background:var(--l
 .periodTitle{margin:20px 0 14px}.periodTitle h2{font-size:18px}.period+.period{border-top:1px solid var(--line);margin-top:26px}.periodTitle small{color:var(--muted)}.periodTitle .tag:first-child{background:var(--light);color:var(--accent);font-size:14px}.period .course .tag{font-size:12px;padding:4px 7px}
 @media(max-width:600px){.periodTitle{gap:7px}.periodTitle h2{font-size:15px}.periodTitle .tag:first-child{font-size:12px}.periodTitle small{font-size:12px}.periodTitle .grey{padding:3px 5px}.periodTitle{margin-top:14px}}
 .begin,.worked{overflow-wrap:anywhere;line-height:1.9;margin:20px 0}.begin{padding:18px 20px;border-radius:14px;background:var(--light)}.begin b,.worked summary{color:var(--accent)}.worked li{padding:6px}.worked li::marker{font-weight:bold;color:var(--accent)}.worked .pitfall{border-left:3px solid var(--yellow);padding:8px 15px;background:var(--wash)}.worked details{margin:12px 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px}.worked summary{cursor:pointer;font-weight:bold}.worked h3{margin:20px 0 10px}
+.bookGroup{border-top:1px solid var(--line);padding:0;background:transparent;border-radius:0;margin:0}.bookGroup summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:15px 0;font-size:16px;line-height:1.6;color:var(--ink);font-weight:600}.bookGroup summary b{font-size:13px;color:var(--accent);white-space:nowrap}.bookGroup summary small{white-space:nowrap;font-weight:400;color:var(--muted);margin-left:auto}.bookGroup summary:after{content:'＋';color:var(--accent)}.bookGroup[open] summary:after{content:'−'}.unitLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px 0 15px}.unitLinks button{text-align:left;font-size:15px;white-space:normal;line-height:1.6}.textbook{max-width:870px;margin:16px auto;font-size:17px;line-height:1.95;overflow-wrap:anywhere}.textbook h1{font-size:26px;line-height:1.5;margin:12px 0 20px}.textbook h2{margin:22px 0 8px;font-size:19px}.textbook p{margin:9px 0;color:var(--ink)}.textbook summary{color:var(--accent);cursor:pointer;font-size:15px}.textbook details{padding:12px;border-radius:10px}.textbook pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}#unitMenu{min-width:0;max-width:100%}.textbook label{font-size:15px}
+@media(max-width:720px){.unitLinks{grid-template-columns:1fr}.bookGroup summary{gap:7px;font-size:14px}.textbook{font-size:16px}.textbook h1{font-size:22px}.textbook pre{font-size:13px;padding:14px 10px}.textbook .toolbar button{padding:8px 9px;font-size:14px}.textbook .toolbar{gap:5px}.textbook .begin{padding:14px}.textbook .row{gap:8px}}
 </style>
 <script>function syncTheme(){let t=document.documentElement.dataset.theme;document.documentElement.classList.toggle("themeNight",t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)}syncTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme)</script>
 <header><nav class="wrap"><button class="brand" onclick="home()"><span class="logo">习</span>自考练习室</button><span class="push"></span><span class="muted" id="save"></span><button class="plain" onclick="home()">课程</button><button class="plain" onclick="planPage()">考程</button><button class="plain" onclick="records()">记录</button><button class="plain" onclick="manage()">备份</button><button class="plain" onclick="versionCenter()">更新</button><select id="theme" aria-label="界面主题" onchange="theme(this.value)"><option value="auto">跟随系统</option><option value="dark">☾ 黑夜模式</option><option value="light">☀ 浅色模式</option></select></nav></header>
-<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.4.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
+<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.5.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
 <dialog id="library"></dialog><dialog id="zoom"></dialog><dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
+<script src="sql-wasm-inline.js"></script>
+<script src="textbooks.js"></script>
 <script>
 
 function code(body){return "int main(void) {\n  "+body.split("\n").join("\n  ")+"\n  return 0;\n}"}
@@ -251,12 +255,60 @@ const dateLabel=t=>new Date(t).toLocaleString('zh-CN',{hour12:false}),isExam=r=>
 function theme(t){document.documentElement.dataset.theme=t;syncTheme();try{localStorage.setItem('sx-theme',t)}catch{}}
 by('theme').value=document.documentElement.dataset.theme||'auto'
 function status(ok){by('save').className=ok?'muted':'fail err';by('save').textContent=ok?'✓ 已在本机保存':'保存失败，请导出备份'}
+let SQLlib,userSQL
+function recordSQL(){
+ userSQL.run('BEGIN')
+ try{
+  userSQL.run('DELETE FROM personal')
+  for(const [key,value] of Object.entries(db))if(value!==undefined)
+   userSQL.run('INSERT INTO personal VALUES (?,?)',[key,JSON.stringify(value)])
+  userSQL.run('COMMIT')
+ }catch(e){userSQL.run('ROLLBACK');throw e}
+ return userSQL.export()
+}
+function catalogRows(sql){
+ sql.run('CREATE TABLE course(id TEXT PRIMARY KEY,title TEXT); CREATE TABLE lesson(course_id TEXT,section TEXT,kind TEXT,body TEXT); CREATE TABLE paper(id TEXT PRIMARY KEY,course_id TEXT,body TEXT); CREATE TABLE archive(body TEXT);')
+ sql.run('BEGIN')
+ for(const c of catalog){
+  sql.run('INSERT INTO course VALUES(?,?)',[c.id,c.name])
+  for(const ch of bookFor(c.id)||[])for(const l of ch.lessons)
+   sql.run('INSERT INTO lesson VALUES(?,?,?,?)',[c.id,ch.name,'系统教程',JSON.stringify(l)])
+  for(const [i,l] of (lessons.get(c.id)||[]).entries())
+   sql.run('INSERT INTO lesson VALUES(?,?,?,?)',[c.id,l.title,'复习',JSON.stringify({lesson:l,extra:foundations[c.id]?.[i],guide:pathText(c.id,i)})])
+ }
+ for(const p of base)sql.run('INSERT INTO paper VALUES(?,?,?)',[p.id,p.cid,JSON.stringify(p)])
+ for(const a of archive)sql.run('INSERT INTO archive VALUES(?)',[JSON.stringify(a)])
+ sql.run('COMMIT')
+}
+function exportSQL(){
+ try{
+  const all=new SQLlib.Database(recordSQL())
+  catalogRows(all)
+  const link=document.createElement('a'),href=URL.createObjectURL(new Blob([all.export()],{type:'application/vnd.sqlite3'}))
+  all.close();link.href=href;link.download='自考练习室-'+Date.now()+'.sqlite';link.click();setTimeout(()=>URL.revokeObjectURL(href),60000)
+ }catch{msg('导出失败，请下载 JSON 备份。')}
+}
+async function syncLibrary(){
+ const key=location.pathname+':library'
+ const old=await new Promise((ok,fail)=>{
+  const req=storeDB.transaction('data').objectStore('data').get(key)
+  req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error)
+ })
+ if(old?.version===buildInfo.version)return
+ const sql=new SQLlib.Database()
+ try{
+  catalogRows(sql)
+  const tx=storeDB.transaction('data','readwrite')
+  tx.objectStore('data').put({version:buildInfo.version,bytes:sql.export()},key)
+ }finally{sql.close()}
+}
+
 function save(){
  const n=++revision
  try{
  if(!storeDB){localStorage.setItem('sx-study-v3',JSON.stringify(db));status(true);return}
  const tx=storeDB.transaction('data','readwrite')
- tx.objectStore('data').put(db,location.pathname)
+ tx.objectStore('data').put(userSQL?recordSQL():db,location.pathname+(userSQL?':sqlite':''))
  tx.oncomplete=()=>{if(n===revision)status(true)}
  tx.onabort=()=>status(false)
  }catch{status(false)}
@@ -280,11 +332,21 @@ async function init(){
  rq.onupgradeneeded=()=>rq.result.createObjectStore('data')
  const done=q=>new Promise((resolve,reject)=>{q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})
  storeDB=await done(rq)
- prev=await done(storeDB.transaction('data').objectStore('data').get(location.pathname))
+ prev=await done(storeDB.transaction('data').objectStore('data').get(location.pathname+':sqlite'))
+ if(!prev)prev=await done(storeDB.transaction('data').objectStore('data').get(location.pathname))
  }catch{storeDB=null}
  if(!prev)try{prev=JSON.parse(localStorage.getItem('sx-study-v3'))}catch{}
+ if(typeof initSqlJs==='function'&&storeDB){
+  SQLlib=await initSqlJs()
+  userSQL=new SQLlib.Database(prev instanceof Uint8Array?prev:undefined)
+  userSQL.run('CREATE TABLE IF NOT EXISTS personal(name TEXT PRIMARY KEY, data TEXT NOT NULL)')
+  if(prev instanceof Uint8Array)prev=Object.fromEntries(userSQL.exec('SELECT name,data FROM personal')[0].values.map(([k,v])=>[k,JSON.parse(v)]))
+  setTimeout(()=>syncLibrary().catch(e=>console.warn('课程缓存失败',e)),450)
+ }else if(prev instanceof Uint8Array)throw Error('SQLite 未加载，请确认完整解压后再打开。')
  if(prev)db=prev;else migrate()
  expire();save();home()
+ const entry=location.hash.match(/^#course-(13013|15044|15043|13005)$/)
+ if(entry)detail(entry[1])
 }
 
 const syllabus={
@@ -3368,10 +3430,63 @@ for(const [cid,[title,body,example,memo,parts]] of Object.entries(workshops)){
  base.push({id:'unit'+cid,cid,title,kind:'原创实训',minutes:60,src:'自主训练 · 非院校考核标准',qs:parts.map(([topic,text,answer,analysis],i)=>({type:'综合',points:[30,40,30][i],text:body+'\n\n'+text,topic,answer,analysis}))})
 }
 function notesProgress(id){return lessons.get(id).filter((_,i)=>db.learned?.[id+'_'+i]).length}
+const bookFor=id=>typeof textbooks==='undefined'?null:textbooks[id]
+const unitsFor=id=>bookFor(id)?.flatMap(ch=>ch.lessons)||[]
+const bookKey=(id,i)=>'book_'+id+'_'+i
+const bookDone=(id,i)=>!!db.learned?.[bookKey(id,i)]
+const studied=id=>bookFor(id)?unitsFor(id).filter(u=>bookDone(id,u.i)).length:notesProgress(id)
+const totalUnits=id=>bookFor(id)?unitsFor(id).length:lessons.get(id).length
+function nextUnit(id){
+ const list=unitsFor(id),last=db.reading?.[id]
+ return list.find(u=>u.i===last&&!bookDone(id,u.i))||list.find(u=>!bookDone(id,u.i))||list[0]
+}
+function bookShelf(id){
+ const book=bookFor(id)
+ if(!book)return ''
+ const list=unitsFor(id),n=studied(id),next=nextUnit(id)
+ return '<section class="panel learnBox fullCourse">'+row('<h2>系统教程</h2>'+tag(book.length+' 章 · '+list.length+' 节')+btn(n||db.reading?.[id]!=null?'继续学习':'从第一节开始',action('readUnit',id,next.i),'push solid'))+
+ row(sub('已学 '+n+' / '+list.length+' 节')+btn('全部展开','expandBook(this)','push plain'))+
+ '<div class="meter"><i style="width:'+n*100/list.length+'%"></i></div>'+
+ book.map((ch,j)=>'<details class="bookGroup" '+(ch.lessons.includes(next)?'open':'')+'><summary><b>第 '+(j+1)+' 章</b> '+esc(ch.name)+' <small>'+ch.lessons.filter(l=>bookDone(id,l.i)).length+' / '+ch.lessons.length+'</small></summary><div class="unitLinks">'+ch.lessons.map(l=>btn((bookDone(id,l.i)?'✓ ':String(l.i+1).padStart(2,'0')+'　')+l.title,action('readUnit',id,l.i),l===next?'soft':'plain')).join('')+'</div></details>').join('')+'</section>'
+}
+function expandBook(button){
+ const open=button.textContent==='全部展开'
+ document.querySelectorAll('.bookGroup').forEach(g=>g.open=open)
+ button.textContent=open?'收起目录':'全部展开'
+}
+function readUnit(id,i){
+ const list=unitsFor(id),l=list[i],key=bookKey(id,i)
+ if(!l)return
+ page='book';current=id;db.reading??={};db.reading[id]=i;save()
+ const ch=bookFor(id).find(c=>c.lessons.includes(l))
+ const menu='<select id="unitMenu" aria-label="跳转到章节" onchange="readUnit(current,Number(this.value))">'+bookFor(id).map(c=>'<optgroup label="'+esc(c.name)+'">'+c.lessons.map(u=>'<option value="'+u.i+'" '+(u.i===i?'selected':'')+'>'+(u.i+1)+'　'+esc(u.title)+'</option>').join('')+'</optgroup>').join('')+'</select>'
+ app.innerHTML=row(btn('← 课程目录',action('detail',id),'plain')+menu+btn('导出笔记 TXT',action('exportNotes',id),'push soft'),'toolbar')+
+ '<article class="panel learnBox textbook">'+row(tag('第 '+(i+1)+' / '+list.length+' 节')+sub(ch.name))+
+ '<h1>'+esc(l.title)+'</h1><h2>学懂概念</h2><p>'+esc(l.learn)+'</p>'+
+ (l.code?row('<h2>'+(l.lang==='cpp'?'C++17':'C11')+' 示例</h2>'+btn('下载源码',action('saveProgram',i),'push soft'))+'<pre>'+esc(l.code)+'</pre><details><summary>先预测，再查看运行结果</summary><pre>'+esc(l.output)+'</pre></details>':'')+
+ '<h2>'+(l.code?'按执行顺序推演':'实例与分析')+'</h2><p>'+esc(l.demo)+'</p>'+
+ '<div class="begin"><b>自己试一试</b><p>'+esc(l.q)+'</p><details><summary>核对答案与理由</summary><p>'+esc(l.a)+'</p></details></div>'+
+ '<label>我的笔记 · 自动保存<textarea id="ownNote" oninput="writeNote(this.value)" placeholder="写下你的推导、疑问和订正">'+esc(db.notebook?.[key]||'')+'</textarea></label>'+
+ row((i?btn('← 上一节',action('readUnit',id,i-1)):'')+btn(bookDone(id,i)?'已学完 · 撤销':'标记学完',action('markUnit',id,i),'soft')+
+ (i+1<list.length?btn('下一节 →',action('readUnit',id,i+1),'solid push'):btn('回到课程复习',action('detail',id),'solid push')),'toolbar')+'</article>'
+ by('ownNote').dataset.key=key;topPage()
+}
+function saveProgram(i){
+ const unit=unitsFor('13013')[i]
+ saveFile('13013-示例'+(i+1),unit.code,unit.lang)
+}
+function markUnit(id,i){
+ const y=scrollY;db.learned??={};db.learned[bookKey(id,i)]=!bookDone(id,i)
+ readUnit(id,i);window.scrollTo(0,y)
+}
+function unitNotes(id){
+ return unitsFor(id).map(l=>[l.title,l.learn,l.code||'',l.demo,l.q,l.a,'我的笔记　'+(db.notebook?.[bookKey(id,l.i)]||'')].join('\n')).join('\n\n')
+}
+
 function studyModule(id){
  const us=lessons.get(id);if(!us)return ''
  const n=notesProgress(id),lab=us.length===1
- return '<section class="panel learnBox">'+row('<h2>'+(lab?'实践指导':'从入门到应用 · 课程与笔记')+'</h2>'+tag('已学 '+n+' / '+us.length)+btn('速记汇总',action('openNotes',id),'push soft'))+
+ return bookShelf(id)+'<section class="panel learnBox">'+row('<h2>'+(lab?'实践指导':bookFor(id)?'考点复习与随堂练习':'从入门到应用 · 课程与笔记')+'</h2>'+tag('已学 '+n+' / '+us.length)+btn('速记汇总',action('openNotes',id),'push soft'))+
  '<div class="meter"><i style="width:'+n*100/us.length+'%"></i></div>'+
  '<div class="chapters">'+us.map(({title},i)=>btn((db.learned?.[id+'_'+i]?'✓ ':'0'+(i+1)+'　')+title,action('lessonPage',id,i),db.learned?.[id+'_'+i]?'done':'')).join('')+'</div>'+
  sub(lab?'先阅读操作要求，再进入实训。请在自己的开发环境中运行代码。':'按编号学习，先跟着步骤推演，再看原理和速记，最后做随堂题。想先测水平，可以直接做下方试卷。')+'</section><h2 class="examTitle">模拟与练习</h2>'
@@ -3645,7 +3760,7 @@ function openNotes(id){
 }
 function exportNotes(id){
  const title=id+' '+findCourse(id).name
- saveFile(title+'-复习笔记',[title,...lessons.get(id).map((u,i)=>[u.title,foundations[id]?.[i]?.[0]||'',pathText(id,i),u.body,u.example,...(foundations[id]?.[i]?.slice(1)||[]),u.memo,'个人笔记　'+(db.notebook?.[id+'_'+i]||'')].join('\n'))].join('\n\n'))
+ saveFile(title+'-复习笔记',[title,unitNotes(id),...lessons.get(id).map((u,i)=>[u.title,foundations[id]?.[i]?.[0]||'',pathText(id,i),u.body,u.example,...(foundations[id]?.[i]?.slice(1)||[]),u.memo,'个人笔记　'+(db.notebook?.[id+'_'+i]||'')].join('\n'))].join('\n\n'))
 }
 function courseLink(r){
  const p=getPaper(r.pid)
@@ -3698,10 +3813,10 @@ document.querySelector('.brand .logo').innerHTML=symbol('book')
 document.querySelectorAll('nav .plain').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',symbol(['book','date','time','save','sync'][i])))
 new MutationObserver(()=>document.querySelectorAll('nav .plain').forEach((el,i)=>el.classList.toggle('current',i===(page==='plan'?1:page==='records'?2:0)))).observe(app,{childList:true})
 function dashboard(){
- const c=catalog.find(x=>!passed(x.id)&&notesProgress(x.id)<lessons.get(x.id).length)||catalog[0]
- const i=Math.max(0,lessons.get(c.id).findIndex((_,i)=>!db.learned?.[c.id+'_'+i]))
+ const c=catalog.find(x=>!passed(x.id)&&studied(x.id)<totalUnits(x.id))||catalog[0]
+ const u=nextUnit(c.id),i=u?.i??Math.max(0,lessons.get(c.id).findIndex((_,i)=>!db.learned?.[c.id+'_'+i]))
  const count=tally(0,20),pct=count*5
- return '<div class="dash"><section class="feature"><div class="lead"><span>080901　/　计算机科学与技术</span><h1>'+esc(c.name)+'</h1><p>第 '+(i+1)+' 节　'+esc(lessons.get(c.id)[i].title)+'</p><button onclick="'+esc(action('lessonPage',c.id,i))+'">'+(notesProgress(c.id)?'继续学习':'开始学习')+symbol('arrow')+'</button></div>'+studyArt+'</section>'+
+ return '<div class="dash"><section class="feature"><div class="lead"><span>080901　/　计算机科学与技术</span><h1>'+esc(c.name)+'</h1><p>第 '+(i+1)+' 节　'+esc(u?.title||lessons.get(c.id)[i].title)+'</p><button onclick="'+esc(action(u?'readUnit':'lessonPage',c.id,i))+'">'+(studied(c.id)||db.reading?.[c.id]!=null?'继续学习':'开始学习')+symbol('arrow')+'</button></div>'+studyArt+'</section>'+
  '<section class="overview panel">'+row('<h2>考试进度</h2>'+btn('查看考程 →','planPage()','push plain'))+
  '<div class="summary"><div class="dial" style="--pct:'+pct+'%"><strong>'+pct+'%</strong><small>已通过</small></div><div class="summaryList">'+[['笔试',tally(0,15),15],['实践',tally(15,20),5]].map(([t,n,max])=>row(t+'<b class="push">'+n+' / '+max+'</b>')+'<div class="meter"><i style="width:'+n*100/max+'%"></i></div>').join('')+'</div></div></section></div>'
 }
@@ -3730,7 +3845,7 @@ function cards(){
  const list=pool().filter(p=>p.cid===c.id),last=cidRuns(c.id).find(r=>r.end&&isExam(r)),ready=list.length>0
  if((tab!=='全部'&&(tab==='已有题库'?!ready:c.group!==tab))||!(c.id+c.name).toLowerCase().includes(filter.toLowerCase().trim()))return ''
  const label=g.times?.[j]||c.group
- return '<article class="panel course">'+row(courseIcon(c.id)+'<span class="code">'+esc(c.id)+'</span>'+tag(passed(c.id)?'已通过':label,'push '+(passed(c.id)?'done':'')))+'<h3>'+esc(c.name)+'</h3>'+sub(ready?list.length+' 份 · '+sumQ(list)+' 题'+(last?' · 上次模拟 '+scoreText(last):lessons.has(c.id)?' · 已学 '+notesProgress(c.id)+'/'+lessons.get(c.id).length:''):c.group==='实践'?'可导入实操任务':'待添加试卷')+btn(ready?'课程与题库　→':'添加试卷',action(ready?'detail':'importer',c.id),ready?'soft':'')+'</article>'
+ return '<article class="panel course">'+row(courseIcon(c.id)+'<span class="code">'+esc(c.id)+'</span>'+tag(passed(c.id)?'已通过':label,'push '+(passed(c.id)?'done':'')))+'<h3>'+esc(c.name)+'</h3>'+sub(ready?list.length+' 份 · '+sumQ(list)+' 题'+(last?' · 上次模拟 '+scoreText(last):lessons.has(c.id)?' · 已学 '+studied(c.id)+'/'+totalUnits(c.id):''):c.group==='实践'?'可导入实操任务':'待添加试卷')+btn(ready?'课程与题库　→':'添加试卷',action(ready?'detail':'importer',c.id),ready?'soft':'')+'</article>'
  }).join('')
  if(!html)return ''
  return '<section class="period">'+row(tag(g.name)+'<h2>'+g.label+'</h2>'+(g.status?tag(g.status,'grey')+'<small class="push">已通过 '+g.items.filter(c=>passed(c.id)).length+' / '+g.items.length+'</small>':''),'periodTitle')+'<div class="catalog">'+html+'</div></section>'
@@ -3771,7 +3886,7 @@ function records(cid=''){
 function courseSelect(id,attr='',any=''){
  return '<select id="subject" aria-label="所属课程" '+attr+'>'+(any?'<option value="">'+any+'</option>':'')+courses().map(c=>'<option value="'+esc(c.id)+'" '+(id===c.id?'selected':'')+'>'+esc(c.id+' '+c.name)+'</option>').join('')+'</select>'
 }
-const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.4.0", "date": "2026-12-16", "notes": ["首页按五个考期排列，首考四门新增 20 节零基础讲解、拆题示范和变式自测。", "网页版自动缓存练习室和配套资料，更新完成后重新打开即可生效。", "Windows 启动器默认打开网页版，按住 Shift 启动可访问本地旧记录。首次切换请从备份恢复。"]}
+const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.5.0", "date": "2026-12-16", "notes": ["首考四门增加 31 章、102 节系统教程，每节配例题和自测。原有五节复习和练习保留。", "高级语言程序设计配 34 个可下载的 C/C++ 示例与运行结果。", "学习记录在本机使用 SQLite 保存，支持导出数据库和 JSON 备份。网页版后台更新课程与题库。"]}
 const repoURL='https://github.com/'+buildInfo.project
 const releaseAPI='https://api.github.com/repos/'+buildInfo.project+'/releases/latest'
 const tagPattern=/^v(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
@@ -3799,7 +3914,9 @@ if(onlineRoom&&'serviceWorker' in navigator){
   }
   if(reg.active)setWebStatus('已启用自动更新，可离线学习。')
   watch();reg.addEventListener('updatefound',watch)
-  window.addEventListener('online',()=>reg.update().catch(()=>{}))
+  const update=()=>reg.update().catch(()=>{})
+  window.addEventListener('online',update)
+  setInterval(update,4*60*60*1000)
  }).catch(()=>setWebStatus('无法开启自动更新。请检查网络和浏览器权限。'))
 }
 
@@ -3813,7 +3930,7 @@ function versionCenter(){
  '<section id="releaseInfo" hidden></section>'+
  '<div id="manualUpdate" class="versionBox"><h3>保留学习进度</h3><p class="muted">网页版自动更新。首次从本地版切换，请先导出备份，再在网页版点「备份」恢复。ZIP 版需手动下载并解压。</p>'+
  btn('下载学习数据备份','backup()','soft full')+'<a id="directExe" class="solid full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room.exe">下载 Windows 版 · EXE ↗</a><a id="directUpdate" class="soft full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room-offline.zip">下载完整资料 · ZIP ↗</a><p class="muted">即使检查更新受限，也可以直接下载。</p></div>'+
- '<details><summary>本版内容与离线比较</summary><ul>'+buildInfo.notes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><label>手动输入发布标签<input id="remoteTag" maxlength="32" placeholder="例如 v1.5.0" oninput="compareTag(this.value)"></label><p id="compareResult" role="status"></p>'+link('/releases','更新记录')+'</details>')
+ '<details><summary>本版内容与离线比较</summary><ul>'+buildInfo.notes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><label>手动输入发布标签<input id="remoteTag" maxlength="32" placeholder="例如 v1.6.0" oninput="compareTag(this.value)"></label><p id="compareResult" role="status"></p>'+link('/releases','更新记录')+'</details>')
  const d=by('dialog'),button=by('checkReleaseBtn')
  d.scrollTop=0
  d.addEventListener('close',()=>button.controller?.abort(),{once:true})
@@ -4002,7 +4119,7 @@ function acceptImport(){
 function exportPaper(id){const {title,minutes,cid,qs}=getPaper(id);saveFile(cid+'-试题',JSON.stringify({cid,title,minutes,qs},null,2),'json')}
 function manage(){
  restoreData=null
- dialog('题库与进度备份','<p>备份包含自建课程、导入的试卷、个人笔记、学习进度、考试清单进度、答题记录和旧卷笔记。请保留本网页，内置试题由网页提供。更换浏览器或移动文件前请下载备份。</p>'+btn('下载完整数据备份','backup()','solid')+'<hr><label>从备份恢复<input type="file" accept=".json" onchange="loadBackup(this)"></label><div id="check"></div>')
+ dialog('题库与进度备份','<p>JSON 用于恢复个人记录。SQLite 导出同时包含内置课程和题库，适合在电脑上归档查询。</p><p>备份包含自建课程、导入的试卷、个人笔记、学习进度、考试清单进度、答题记录和旧卷笔记。请保留本网页，内置试题由网页提供。更换浏览器或移动文件前请下载备份。</p>'+btn('下载完整数据备份','backup()','solid')+(userSQL?btn('导出 SQLite 数据库','exportSQL()','soft'):'')+'<hr><label>从备份恢复<input type="file" accept=".json" onchange="loadBackup(this)"></label><div id="check"></div>')
 }
 function backup(){saveFile('自考练习室-备份',JSON.stringify(db),'json')}
 async function loadBackup(el){
@@ -4025,6 +4142,7 @@ async function loadBackup(el){
  if(x.notebook)check(typeof x.notebook==='object'&&Object.values(x.notebook).every(v=>typeof v==='string'))
  if(x.learned)check(typeof x.learned==='object')
  for(const r of x.runs)if(r.module!=null)check(Number.isInteger(r.module)&&r.pid.startsWith('unit')&&lessons.get(pairs.get(r.pid).cid)?.[r.module])
+ if(x.reading)check(typeof x.reading==='object'&&!Array.isArray(x.reading)&&Object.values(x.reading).every(Number.isInteger))
  if(x.plan)check(typeof x.plan==="object"&&!Array.isArray(x.plan));restoreData=x
  by('check').innerHTML='<p>可恢复 '+x.extra.length+' 份导入卷、'+x.runs.length+' 次记录。恢复将替换当前数据，请先备份。</p>'+btn('确认替换并恢复','recover()','wrong')
  }catch{by('check').textContent='文件校验失败，请选择本系统导出的完整备份。'}

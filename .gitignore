@@ -7,3 +7,6 @@ desktop.ini
 *答卷*.txt
 *答卷*.html
 /自考练习室.exe
+/windows/bin/
+/windows/obj/
+*.sqlite*

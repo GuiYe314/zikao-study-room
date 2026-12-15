@@ -1,17 +1,20 @@
 // Run python windows/web_assets.py after changing a course or the app.
 const prefix = 'zikao-study-room-'
 // manifest
-const bundle = prefix + 'cfd51ec3d8fa851c31db4cc7'
+const bundle = prefix + '31a9e4c3ba5b397bc4933702'
 const files = {
   "index.html": "sha256-yDH7UCmxj9bqoqRpsyYOLyV0BU1eBGb5/DinHofXBo4=",
   "陕西升学资料/13013高级语言程序设计-16周学习卡.html": "sha256-ES106vfaF/qrTbaGUl4lmZDOzEIiR3SnD4PzGtEmOpk=",
-  "陕西升学资料/13013高级语言程序设计-历年试题.html": "sha256-c467Sm7RwsfuAeilpjwHn6iKpOZhTP0Er24+Gw0FeVk=",
+  "陕西升学资料/13013高级语言程序设计-历年试题.html": "sha256-ZdkpsNxMD2jrKJgOAI/n1OVmcx7pbda43dsJ2qT4V40=",
   "陕西升学资料/2027西电硕士专业目录.pdf": "sha256-YOP3OEwCrPbDmgvgn2Ki+F95csBc07NmaErY7pmiHsE=",
   "陕西升学资料/2027西电硕士招生简章.pdf": "sha256-+x0m6Imz0Kam6ud+9+fNwkKcQ4MP5HkzbItMI25++QI=",
   "陕西升学资料/2027西邮836数字电路逻辑设计大纲.pdf": "sha256-vU+xT+ni/ugLP3Y/OWrTfKRGQkizeBDPzMsNix+niWI=",
   "陕西升学资料/2027西邮硕士专业目录.pdf": "sha256-B8t2VpCNjv3oMV9qbQ7f7uNNxS87NyGdm4pFTVxpT7A=",
   "陕西升学资料/2027西邮硕士参考书目.pdf": "sha256-1+vlmCJjFDEF6x92LFIHprnFC4JHxr4bQvw/YuLDLrE=",
   "陕西升学资料/2027陕西自考课程安排.pdf": "sha256-USiASco6zV5p/uszU5XjLIyjUx5QMWp0rs/PZTSuJpk=",
+  "陕西升学资料/sql-wasm-inline.js": "sha256-suTQQHj791Dh2NS1sabo5wSqdwuI/yqaQkg4ukrpUlk=",
+  "陕西升学资料/sql.js-LICENSE.txt": "sha256-YKP25Neym0MhNZ5oOzbPGY0k9Y4kWCBw9W5vqJ1e4r4=",
+  "陕西升学资料/textbooks.js": "sha256-Fl+4N3bJHI/qhbOe0HAsUu+mGVdXfULACI0wsA64Uds=",
   "陕西升学资料/在职备用路线-12周行动清单.md": "sha256-rmY5ZI0uccK3zHAfc5XVs07Etw0z9/e5lF3rMtSsKcg=",
   "陕西升学资料/在职学历提升计划-080901.md": "sha256-3N/JTgoh/m25/WSkBYsqYxZzQ87d9bAfXA9lOpCkTpQ=",
   "陕西升学资料/数字芯片前端设计学习计划.md": "sha256-QBUdLcDf/s/tjrM8bdfSUyfKeOfSx1gLEL6dUmjGw/4=",
