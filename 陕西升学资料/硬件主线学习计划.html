@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字硬件学习计划 · 从逻辑门到 AI 加速器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#142f39;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:960px;margin:32px auto;padding:0 16px}header,section{background:white;border-radius:16px;margin:16px 0;padding:clamp(16px,4vw,35px);border:1px solid #dce4e7}header{background:#102e39;color:white}header small{color:#94e6c6;letter-spacing:2px}h1,h2{line-height:1.35;margin:8px 0 14px}h1{font-size:clamp(26px,5vw,38px)}h2{font-size:22px}p{margin:10px 0}a{color:#006753}progress{width:100%;accent-color:#25b893}select{font:inherit;padding:5px;color:#102e39;border-radius:6px}#hours{padding:12px;background:#e4f6ee;border-radius:8px}label.task{display:grid;grid-template-columns:22px minmax(100px,23%) 1fr;gap:12px;padding:13px 0;border-top:1px solid #dce4e7;cursor:pointer}input{accent-color:#06735f;width:19px;height:19px;margin:5px 0}label:has(input:checked){color:#56746b;background:#f0faf6}b{color:#09634f}small{font-size:14px}li{padding:5px 0}ul{padding-left:22px}@media(max-width:610px){label.task{grid-template-columns:22px 1fr;gap:2px 9px}.task span{grid-column:2}}@media print{main{margin:0}header,section{background:white;color:black;padding:8px;border:0}header small{color:black}label.task,li{break-inside:avoid}body{font-size:12px;background:white}}
+</style>
+<main>
+<header><small>陕西 · 080901　 /　 数字 IC 前端</small>
+<h1>从逻辑门到 AI 加速器</h1>
+<p>第一年让一颗小处理器跑通数组求和。第二年测出并行运算的收益，以及数据传输的代价。</p>
+<progress id="bar" value="0" max="18"></progress><div id="summary" aria-live="polite"></div>
+<small id="note">勾选后在此浏览器本地保存。移动文件或更换浏览器可能无法读取原进度。</small></header>
+<section><h2>01　安排这一周</h2>
+<label>每周时间（含自考） <select id="budget"><option>10 小时</option><option selected>12 小时</option><option>15 小时</option></select></label>
+<p id="hours"></p>
+<p>常规周可用周一、三各 1 小时学数学，周二、四各 1 小时学英语，周五 2 小时复习当期其他课程。周六 2 小时画电路和写 Verilog，周日 2 小时跑仿真、读波形，再用 2 小时写 Python 对照测试。</p>
+<p>数字逻辑设计的备考与项目重合时只算一次。考前 4 周先停新项目，每周保留 1 小时复跑测试，其余技术时间转给笔试。以有效学习周计，遇到卡点可顺延。</p></section>
+<section><h2>02　前 12 周 · 做一个 8 位运算单元</h2>
+<p>从 <a href="https://hdlbits.01xz.net/wiki/Problem_sets">HDLBits</a> 的基础门和选择器开始。第 3 周起用 Icarus Verilog 仿真、GTKWave 读波形。先完成以下任务再考虑购买 FPGA 板。</p>
+<div id="weeks"></div></section>
+<section><h2>03　两年项目 · 满足右侧条件再打勾</h2><div id="projects"></div>
+<p>每个项目保存一页规格、框图、RTL 源码、可复现测试、关键波形和一次错误复盘。综合后记录芯片或 FPGA 型号、工具版本、约束与资源用量。只有仿真结果时报告周期数，工作频率须另做时序分析。</p>
+<p><b>时间紧时</b>，保留算术逻辑单元、单周期处理器、单个与四个乘累加器的对比。五级流水线、缓存、板上演示都可以延后。</p></section>
+<section><h2>04　升学安排 · 以 2027 年资料为参考</h2>
+<p>沿用西安电子科技大学主考的计算机科学与技术自考本科 080901。优先抓住数字逻辑设计、计算机系统原理和离散数学。额外学电路基础、触发器时序和线性代数。周六下午的热门科目会撞期，报名时核对场次。</p>
+<ul>
+<li><b>2027 年 4 月</b>　10 日下午高级语言程序设计，11 日下午英语（专升本）。若准备充分，可加 10 日上午马克思主义基本原理。</li>
+<li><b>2027 年 10 月</b>　23 日下午数字逻辑设计，24 日上午中国近现代史纲要。做题时补足笔算化简与时序图。</li>
+<li><b>第一年项目结束</b>　喜欢波形、综合和时序优化，可重点比较西邮 085403 的数字 IC 课题组。喜欢指令执行、存储带宽与并行架构，可重点比较西电 081200 或 085404 的处理器与硬件加速课题组。</li>
+<li><b>初试前 12～18 个月</b>　按导师最近三年的项目确认是否能做 RTL、FPGA 或处理器原型。西邮 085403 参考英语二、数学二、836，西电计算机学院参考英语一、数学一、408，均考政治。西电集成电路学部 085403 另考 801 半导体物理。以报考当年目录和资格要求为准。</li>
+</ul>
+<p>自考需完成笔试、相应实践、毕业设计并办理毕业。按自考届时可毕业本科生报考研究生，要在录取当年入学前按学校规定取得本科毕业证。主考学校与研究生招生相互独立。</p>
+<small><a href="https://www.sneac.edu.cn/zxks-portal/net/page_content.do?artid=2159">自考专业计划</a>　<a href="https://www.sneea.cn/info/1032/17953.htm">陕西考试安排</a>　<a href="https://gr.xupt.edu.cn/info/1118/9536.htm">西邮招生目录</a>　<a href="https://gr.xidian.edu.cn/info/1074/20804.htm">西电招生目录</a></small></section>
+</main>
+<script>
+const weeks=[
+['位宽与补码','手算 8 位 255 + 1 和 127 + 1。用 Python 的 (a+b) & 255 核对，分别标出无符号进位和有符号溢出。'],
+['逻辑门','画出 1 位全加器全部 8 行真值表，写出和位、进位表达式，练习卡诺图化简。'],
+['组合逻辑','用 Verilog 写一位二选一选择器和全加器，各检查 8 组输入。说明两条连续赋值如何并行工作。'],
+['四位加法器','两个 4 位输入加一个进位输入，保留 5 位结果。自动穷举 16 × 16 × 2 组，记录第一处不符的输入。'],
+['触发器','先画两级寄存器串联的波形，再仿真核对每个上升沿后的值。解释非阻塞赋值的作用。'],
+['计数器','写带同步复位和使能的模 10 计数器。检查 9 回 0、暂停和复位优先级。'],
+['有限状态机','画出可重叠的 101 检测器状态图。输入 10101，验证能识别两次，标明输出在哪一拍有效。'],
+['组合逻辑排错','故意漏掉一个条件分支，观察输出保留旧值的情况，补齐默认赋值，再跑同一组测试。'],
+['定义 ALU 接口','写一页规格。规定两个 8 位输入、加减与异或四种操作、结果低 8 位、零标志、复位和有效信号。'],
+['实现运算单元','实现加法、减法、按位与、按位异或。对 0、1、127、128、255 两两组合和四种操作检查 100 个结果。'],
+['加入寄存器','输出数据和有效信号在同一拍更新。画出连续输入、空拍、复位前后的数据与标志位。'],
+['回归与综合','固定随机种子对照 Python 跑 1000 组输入，保存波形。用 Yosys 综合，确认没有意外的锁存器并查看寄存器数量。']
+]
+const projects=[
+['第 4～5 月','宽度 8、深度 16 的同步 FIFO。空时拒读、满时拒写。用 Python 队列核对 1 万拍随机输入，覆盖同时读写、绕回和复位。'],
+['第 6 月','选一个 FPGA 器件做带时钟约束的实现，读资源和时序报告。能指出关键路径，解释建立时间、保持时间和裕量。有板时再接按键、同步器与 LED。'],
+['第 7～9 月','将运算单元扩展到 32 位，加入程序计数器、寄存器堆、译码和写回。先跑 ADDI、ADD、SUB，检查 x0 恒为 0。'],
+['第 10～12 月','用教学用组合读存储器，增加 LW、SW、BEQ 和 BNE。写循环求 1 到 10 的和并存回 55，逐条核对 PC、寄存器和写内存记录。标明仅支持 RV32I 子集。'],
+['第 13～18 月','实现有符号 INT8 乘累加器，采用 32 位累加。用一个乘累加器完成 4×4 矩阵乘法，与宽整数参考模型对照，覆盖负数、极值、单位矩阵及随机输入。'],
+['第 19～24 月','扩展为四个乘累加器。保持输入、时钟目标、存储带宽和计时边界一致，对比从请求到结果写回的周期数、等待拍数及资源用量。解释提速是否达到四倍。']
+]
+const el=id=>document.getElementById(id)
+const key='rtl-xa-plan-v1'
+let saved={}
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const boxes=[]
+for(const [id,rows] of [['weeks',weeks],['projects',projects]]) rows.forEach(([name,text],i)=>{
+ const label=document.createElement('label'),box=document.createElement('input'),title=document.createElement('b'),body=document.createElement('span')
+ label.className='task'
+ box.type='checkbox'
+ box.checked=!!saved.done?.[boxes.length]
+ boxes.push(box)
+ title.textContent=(id==='weeks'?'第 '+(i+1)+' 周 · ':'')+name
+ body.textContent=text
+ label.append(box,title,body)
+ el(id).append(label)
+ box.onchange=refresh
+})
+const select=el('budget')
+select.selectedIndex=saved.mode??1
+select.onchange=refresh
+function refresh(){
+ const mode=select.selectedIndex,done=boxes.map(b=>b.checked),count=done.filter(Boolean).length
+ el('hours').textContent=['数学 2 h　英语 1.5 h　其他自考 1.5 h　硬件 3.5 h　软件验证 1.5 h','数学 2 h　英语 2 h　其他自考 2 h　硬件 4 h　软件验证 2 h','数学 2.5 h　英语 2 h　其他自考 2.5 h　硬件 5.5 h　软件验证 2.5 h'][mode]
+ el('bar').value=count
+ el('summary').textContent='已完成 '+count+' / '+boxes.length+' 项　'+(count===boxes.length?'全部完成，整理项目档案。':'下一项　'+boxes[done.indexOf(false)].nextElementSibling.textContent)
+ try{localStorage.setItem(key,JSON.stringify({mode,done}))}catch{el('note').textContent='当前浏览器无法保存进度，可使用打印功能保留记录。'}
+}
+refresh()
+</script></html>
