@@ -318,7 +318,7 @@ textbooks["13013"]=[
     "a": "令 a.next=c.next。若结点是动态分配的且不再需要，应在保留后继地址并断链后释放。",
     "code": "#include <stdio.h>\nint main(void){\n    struct Node {int value; struct Node *next;};\n    struct Node b={3,NULL},a={1,&b};\n    struct Node c={2,a.next};\n    a.next=&c;\n    for(struct Node *p=&a;p;p=p->next) printf(\"%d \",p->value);\n    return 0;\n}",
     "lang": "c",
-    "output": "4 2 3"
+    "output": "1 2 3"
    },
    {
     "i": 26,

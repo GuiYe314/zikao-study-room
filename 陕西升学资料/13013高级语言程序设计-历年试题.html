@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>自考练习室 · 课程与模拟考试</title><script>try{document.documentElement.dataset.theme=localStorage.getItem("sx-theme")||"auto"}catch{}</script>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235043d7'/%3E%3Cpath d='M16 10Q11 7 5 9v14q6-2 11 1 5-3 11-1V9q-6-2-11 1v14' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E"><title>自考练习室 · 课程与模拟考试</title><script>try{document.documentElement.dataset.theme=localStorage.getItem("sx-theme")||"auto"}catch{}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192945;font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;--p:#1855c9;--light:#edf3ff;--teal:#00765c;--muted:#63748d;--border:#dce3ef}
 .wrap{width:min(1140px,94%);margin:auto}header{border-bottom:1px solid var(--border);background:white}.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{min-height:70px;padding:10px 0}.push{margin-left:auto}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid var(--border);background:white;border-radius:9px;font-size:14px;font-weight:600;padding:9px 16px}button:hover:not(:disabled),select:hover{background:#f1f6ff;border-color:#719ae0}button:disabled{opacity:.43;cursor:default}button:focus-visible,:focus-visible{outline:3px solid #81a7ff;outline-offset:2px}.solid,.solid:hover:not(:disabled){background:var(--p);color:white;border-color:var(--p)}.solid:hover:not(:disabled){filter:brightness(.9)}.plain{background:none;border-color:transparent;color:var(--muted);padding:6px 9px}.soft,.tag{color:var(--p);background:var(--light);border-color:transparent}.tag{display:inline-block;font-weight:600;border-radius:6px;padding:3px 10px;font-size:13px}.brand{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:.5px}.logo{display:grid;place-items:center;color:white;background:#1c57c8;width:36px;height:36px;border-radius:11px;font:bold 18px Consolas,monospace}.muted,small,footer{color:var(--muted);font-size:13px}.heading{margin:27px 0 19px}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:.5px}h2{font-size:21px;line-height:1.65}h3{font-size:16px}.tabs{background:#e6ebf3;border-radius:11px;padding:4px;display:flex;gap:3px}.tabs button{color:#596c89;border:0;background:none}.tabs button.active{background:white;color:var(--p);box-shadow:0 1px 5px #13294615}
@@ -63,10 +63,12 @@ nav .plain{font-size:15px;padding:8px 14px}nav .plain.current{background:var(--l
 .begin,.worked{overflow-wrap:anywhere;line-height:1.9;margin:20px 0}.begin{padding:18px 20px;border-radius:14px;background:var(--light)}.begin b,.worked summary{color:var(--accent)}.worked li{padding:6px}.worked li::marker{font-weight:bold;color:var(--accent)}.worked .pitfall{border-left:3px solid var(--yellow);padding:8px 15px;background:var(--wash)}.worked details{margin:12px 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px}.worked summary{cursor:pointer;font-weight:bold}.worked h3{margin:20px 0 10px}
 .bookGroup{border-top:1px solid var(--line);padding:0;background:transparent;border-radius:0;margin:0}.bookGroup summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:15px 0;font-size:16px;line-height:1.6;color:var(--ink);font-weight:600}.bookGroup summary b{font-size:13px;color:var(--accent);white-space:nowrap}.bookGroup summary small{white-space:nowrap;font-weight:400;color:var(--muted);margin-left:auto}.bookGroup summary:after{content:'＋';color:var(--accent)}.bookGroup[open] summary:after{content:'−'}.unitLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px 0 15px}.unitLinks button{text-align:left;font-size:15px;white-space:normal;line-height:1.6}.textbook{max-width:870px;margin:16px auto;font-size:17px;line-height:1.95;overflow-wrap:anywhere}.textbook h1{font-size:26px;line-height:1.5;margin:12px 0 20px}.textbook h2{margin:22px 0 8px;font-size:19px}.textbook p{margin:9px 0;color:var(--ink)}.textbook summary{color:var(--accent);cursor:pointer;font-size:15px}.textbook details{padding:12px;border-radius:10px}.textbook pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}#unitMenu{min-width:0;max-width:100%}.textbook label{font-size:15px}
 @media(max-width:720px){.unitLinks{grid-template-columns:1fr}.bookGroup summary{gap:7px;font-size:14px}.textbook{font-size:16px}.textbook h1{font-size:22px}.textbook pre{font-size:13px;padding:14px 10px}.textbook .toolbar button{padding:8px 9px;font-size:14px}.textbook .toolbar{gap:5px}.textbook .begin{padding:14px}.textbook .row{gap:8px}}
+#saveWarning{position:sticky;top:0;z-index:10;border:2px solid var(--yellow);padding:12px 5%;border-radius:0}
+#saveWarning p{margin:4px 0 8px;font-size:14px}#saveWarning button{margin-right:8px;font-size:14px;padding:8px 10px}.entryNote{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.entryNote p{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 <script>function syncTheme(){let t=document.documentElement.dataset.theme;document.documentElement.classList.toggle("themeNight",t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)}syncTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme)</script>
 <header><nav class="wrap"><button class="brand" onclick="home()"><span class="logo">习</span>自考练习室</button><span class="push"></span><span class="muted" id="save"></span><button class="plain" onclick="home()">课程</button><button class="plain" onclick="planPage()">考程</button><button class="plain" onclick="records()">记录</button><button class="plain" onclick="manage()">备份</button><button class="plain" onclick="versionCenter()">更新</button><select id="theme" aria-label="界面主题" onchange="theme(this.value)"><option value="auto">跟随系统</option><option value="dark">☾ 黑夜模式</option><option value="light">☀ 浅色模式</option></select></nav></header>
-<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.5.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
+<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.5.1</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
 <dialog id="library"></dialog><dialog id="zoom"></dialog><dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
 <script src="sql-wasm-inline.js"></script>
 <script src="textbooks.js"></script>
@@ -256,11 +258,11 @@ function theme(t){document.documentElement.dataset.theme=t;syncTheme();try{local
 by('theme').value=document.documentElement.dataset.theme||'auto'
 function status(ok){by('save').className=ok?'muted':'fail err';by('save').textContent=ok?'✓ 已在本机保存':'保存失败，请导出备份'}
 let SQLlib,userSQL
-function recordSQL(){
+function recordSQL(data=db){
  userSQL.run('BEGIN')
  try{
   userSQL.run('DELETE FROM personal')
-  for(const [key,value] of Object.entries(db))if(value!==undefined)
+  for(const [key,value] of Object.entries(data))if(value!==undefined)
    userSQL.run('INSERT INTO personal VALUES (?,?)',[key,JSON.stringify(value)])
   userSQL.run('COMMIT')
  }catch(e){userSQL.run('ROLLBACK');throw e}
@@ -303,15 +305,99 @@ async function syncLibrary(){
  }finally{sql.close()}
 }
 
-function save(){
+// Serialize read/merge/write in one IndexedDB transaction. Never replace a newer
+// answer sheet or note with the whole snapshot held by a different tab.
+const dataKey=location.pathname+':sqlite-v2'
+const cloneData=value=>JSON.parse(JSON.stringify(value))
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+let baseline,writeBlocked=false
+function readSQL(bytes){
+ const sql=new SQLlib.Database(bytes)
+ try{return Object.fromEntries(sql.exec('SELECT name,data FROM personal')[0].values.map(([key,json])=>[key,JSON.parse(json)]))}
+ finally{sql.close()}
+}
+function combine(old,local,remote,replace=false){
+ if(same(remote,old))return local
+ if(replace||old.restoreId!==remote.restoreId)throw Error('conflict')
+ const out={...remote}
+ function choose(before,mine,theirs){
+  if(same(before,mine))return theirs
+  if(same(before,theirs)||same(mine,theirs))return mine
+  throw Error('conflict')
+ }
+ for(const key of Object.keys(local)){
+  if(same(old[key],local[key]))continue
+  if(['custom','extra','runs'].includes(key)){
+   const index=items=>new Map(items.map(item=>[item.id,item]))
+   const prev=index(old[key]),here=index(local[key]),there=index(remote[key])
+   const ids=key==='runs'?[...here.keys(),...there.keys()]:[...there.keys(),...here.keys()]
+   out[key]=Array.from(new Set(ids),id=>choose(prev.get(id),here.get(id),there.get(id))).filter(Boolean)
+   if(key==='runs')out[key].sort((a,b)=>b.start-a.start)
+  }else if(['notebook','learned','notes','plan','reading'].includes(key)){
+   const values={...remote[key]}
+   for(const k of Object.keys(local[key])){
+    if(!same(old[key]?.[k],local[key][k]))
+     values[k]=key==='reading'?local[key][k]:choose(old[key]?.[k],local[key][k],remote[key]?.[k])
+   }
+   out[key]=values
+  }else out[key]=local[key]
+ }
+ return out
+}
+function stopWriting(conflict){
+ writeBlocked=true
+ status(false)
+ if(by('saveWarning'))return
+ const bar=document.createElement('section')
+ bar.id='saveWarning';bar.className='panel pad';bar.setAttribute('role','alert')
+ bar.innerHTML='<b>'+(conflict?'其他页面已改动同一份记录。':'本机保存失败，请检查可用空间。')+'</b><p>本页已暂停保存。请先下载本页副本，保留未保存的内容。载入后将以本机已保存的记录为准。</p>'+
+ btn('下载本页副本','backup()','soft')+btn('载入已保存版本','location.reload()','solid')
+ document.body.prepend(bar)
+}
+function save(replace=false){
+ if(writeBlocked)return
  const n=++revision
  try{
- if(!storeDB){localStorage.setItem('sx-study-v3',JSON.stringify(db));status(true);return}
- const tx=storeDB.transaction('data','readwrite')
- tx.objectStore('data').put(userSQL?recordSQL():db,location.pathname+(userSQL?':sqlite':''))
- tx.oncomplete=()=>{if(n===revision)status(true)}
- tx.onabort=()=>status(false)
- }catch{status(false)}
+ const local=cloneData(db),old=baseline||local
+ if(!storeDB){
+  const key='sx-study-v3',remote=JSON.parse(localStorage.getItem(key))||old
+  const merged=combine(old,local,remote,replace)
+  localStorage.setItem(key,JSON.stringify(merged));baseline=merged;adopt(merged);status(true);return
+ }
+ const tx=storeDB.transaction('data','readwrite'),store=tx.objectStore('data')
+ const key=userSQL?dataKey:location.pathname
+ let merged,conflict=false
+ const req=store.get(key)
+ baseline=local
+ req.onsuccess=()=>{
+  try{
+   if(writeBlocked){tx.abort();return}
+   const remote=req.result?(userSQL?readSQL(req.result):req.result):old
+   merged=combine(old,local,remote,replace)
+   if(!req.result||!same(merged,remote))store.put(userSQL?recordSQL(merged):merged,key)
+  }catch(e){conflict=e.message==='conflict';writeBlocked=true;tx.abort()}
+ }
+ tx.oncomplete=()=>{
+  if(n!==revision||writeBlocked)return
+  baseline=merged
+  if(!same(local,merged))adopt(merged)
+  status(true)
+  if(replace)msg('已恢复备份')
+ }
+ tx.onabort=()=>stopWriting(conflict)
+ }catch(e){stopWriting(e.message==='conflict')}
+}
+function adopt(merged){
+ // Keep the current answer sheet tied to its original version until reloaded.
+ const oldRun=page==='run'&&session&&merged.runs.find(r=>r.id===session.id)
+ if(oldRun&&!same(oldRun,session)){stopWriting(true);return}
+ const note=by('ownNote')
+ if(note&&note.dataset.key&&note.value!==(merged.notebook?.[note.dataset.key]||'')){stopWriting(true);return}
+ if(by('library')?.open&&by('notes')&&(merged.notes?.[archive[db.archIndex].id]||'')!==by('notes').value){stopWriting(true);return}
+ const archIndex=db.archIndex
+ db=cloneData(merged)
+ if(by('library')?.open)db.archIndex=archIndex
+ if(oldRun)session=db.runs.find(r=>r.id===session.id)
 }
 function migrate(){
  let old;try{old=JSON.parse(localStorage.getItem('sx-13013-practice-2'))}catch{}
@@ -332,7 +418,8 @@ async function init(){
  rq.onupgradeneeded=()=>rq.result.createObjectStore('data')
  const done=q=>new Promise((resolve,reject)=>{q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})
  storeDB=await done(rq)
- prev=await done(storeDB.transaction('data').objectStore('data').get(location.pathname+':sqlite'))
+ prev=await done(storeDB.transaction('data').objectStore('data').get(dataKey))
+ if(!prev)prev=await done(storeDB.transaction('data').objectStore('data').get(location.pathname+':sqlite'))
  if(!prev)prev=await done(storeDB.transaction('data').objectStore('data').get(location.pathname))
  }catch{storeDB=null}
  if(!prev)try{prev=JSON.parse(localStorage.getItem('sx-study-v3'))}catch{}
@@ -344,6 +431,7 @@ async function init(){
   setTimeout(()=>syncLibrary().catch(e=>console.warn('课程缓存失败',e)),450)
  }else if(prev instanceof Uint8Array)throw Error('SQLite 未加载，请确认完整解压后再打开。')
  if(prev)db=prev;else migrate()
+ baseline=cloneData(db)
  expire();save();home()
  const entry=location.hash.match(/^#course-(13013|15044|15043|13005)$/)
  if(entry)detail(entry[1])
@@ -3438,7 +3526,11 @@ const studied=id=>bookFor(id)?unitsFor(id).filter(u=>bookDone(id,u.i)).length:no
 const totalUnits=id=>bookFor(id)?unitsFor(id).length:lessons.get(id).length
 function nextUnit(id){
  const list=unitsFor(id),last=db.reading?.[id]
- return list.find(u=>u.i===last&&!bookDone(id,u.i))||list.find(u=>!bookDone(id,u.i))||list[0]
+ if(list[last]){
+  if(!bookDone(id,last))return list[last]
+  return list.find(u=>u.i>last&&!bookDone(id,u.i))||list.find(u=>!bookDone(id,u.i))||list[last]
+ }
+ return list.find(u=>!bookDone(id,u.i))||list[0]
 }
 function bookShelf(id){
  const book=bookFor(id)
@@ -3457,7 +3549,7 @@ function expandBook(button){
 function readUnit(id,i){
  const list=unitsFor(id),l=list[i],key=bookKey(id,i)
  if(!l)return
- page='book';current=id;db.reading??={};db.reading[id]=i;save()
+ page='book';current=id;db.reading??={};db.reading[id]=i;db.recentCourse=id;save()
  const ch=bookFor(id).find(c=>c.lessons.includes(l))
  const menu='<select id="unitMenu" aria-label="跳转到章节" onchange="readUnit(current,Number(this.value))">'+bookFor(id).map(c=>'<optgroup label="'+esc(c.name)+'">'+c.lessons.map(u=>'<option value="'+u.i+'" '+(u.i===i?'selected':'')+'>'+(u.i+1)+'　'+esc(u.title)+'</option>').join('')+'</optgroup>').join('')+'</select>'
  app.innerHTML=row(btn('← 课程目录',action('detail',id),'plain')+menu+btn('导出笔记 TXT',action('exportNotes',id),'push soft'),'toolbar')+
@@ -3752,10 +3844,17 @@ function drill(id,i){
  if(r){resumeRun(r.id);return}
  begin(pid,'学习',lessons.get(id).length===1?[0,1,2]:[i,i+5,i+10,i+15],i)
 }
+function textbookNotes(id){
+ if(!bookFor(id))return ''
+ const units=unitsFor(id).filter(l=>db.notebook?.[bookKey(id,l.i)]?.trim())
+ return '<section class="panel learnBox" id="bookNotes">'+row('<h2>系统教程笔记</h2>'+tag(units.length+' 节'))+
+ (units.map(l=>'<div class="entryNote">'+row('<h3>第 '+(l.i+1)+' 节　'+esc(l.title)+'</h3>'+btn('回到本节',action('readUnit',id,l.i),'push soft'))+'<p class="box response">'+esc(db.notebook[bookKey(id,l.i)])+'</p></div>').join('')||sub('在系统教程的「我的笔记」中记录内容后，会按章节显示在这里。'))+
+ '</section><h2 class="examTitle">考点复习笔记</h2>'
+}
 function openNotes(id){
  current=id;page='notes'
  app.innerHTML=row(btn('← 返回课程',action('detail',id),'plain')+btn('导出笔记 TXT',action('exportNotes',id),'push solid'),'toolbar')+head(findCourse(id).name+' · 速记汇总','点击单元可继续学习或修改个人笔记。')+
- lessons.get(id).map((u,i)=>'<article class="panel learnBox">'+row('<h3>'+esc(u.title)+'</h3>'+btn('打开单元',action('lessonPage',id,i),'push soft'))+'<p>'+esc(u.memo)+'</p>'+sub(u.example)+(paths[id]?'<details><summary>分步教程与自测</summary><p class="response">'+esc(pathText(id,i))+'</p></details>':'')+(db.notebook?.[id+'_'+i]?'<div class="box response">'+esc(db.notebook[id+'_'+i])+'</div>':'')+'</article>').join('')
+ textbookNotes(id)+lessons.get(id).map((u,i)=>'<article class="panel learnBox">'+row('<h3>'+esc(u.title)+'</h3>'+btn('打开单元',action('lessonPage',id,i),'push soft'))+'<p>'+esc(u.memo)+'</p>'+sub(u.example)+(paths[id]?'<details><summary>分步教程与自测</summary><p class="response">'+esc(pathText(id,i))+'</p></details>':'')+(db.notebook?.[id+'_'+i]?'<div class="box response">'+esc(db.notebook[id+'_'+i])+'</div>':'')+'</article>').join('')
  topPage()
 }
 function exportNotes(id){
@@ -3813,10 +3912,11 @@ document.querySelector('.brand .logo').innerHTML=symbol('book')
 document.querySelectorAll('nav .plain').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',symbol(['book','date','time','save','sync'][i])))
 new MutationObserver(()=>document.querySelectorAll('nav .plain').forEach((el,i)=>el.classList.toggle('current',i===(page==='plan'?1:page==='records'?2:0)))).observe(app,{childList:true})
 function dashboard(){
- const c=catalog.find(x=>!passed(x.id)&&studied(x.id)<totalUnits(x.id))||catalog[0]
+ const recent=catalog.find(x=>x.id===db.recentCourse&&bookFor(x.id))
+ const c=recent||catalog.find(x=>!passed(x.id)&&studied(x.id)<totalUnits(x.id))||catalog[0]
  const u=nextUnit(c.id),i=u?.i??Math.max(0,lessons.get(c.id).findIndex((_,i)=>!db.learned?.[c.id+'_'+i]))
  const count=tally(0,20),pct=count*5
- return '<div class="dash"><section class="feature"><div class="lead"><span>080901　/　计算机科学与技术</span><h1>'+esc(c.name)+'</h1><p>第 '+(i+1)+' 节　'+esc(u?.title||lessons.get(c.id)[i].title)+'</p><button onclick="'+esc(action(u?'readUnit':'lessonPage',c.id,i))+'">'+(studied(c.id)||db.reading?.[c.id]!=null?'继续学习':'开始学习')+symbol('arrow')+'</button></div>'+studyArt+'</section>'+
+ return '<div class="dash"><section class="feature"><div class="lead"><span>'+(recent?'最近学习':'考程推荐')+'　/　080901</span><h1>'+esc(c.name)+'</h1><p>第 '+(i+1)+' 节　'+esc(u?.title||lessons.get(c.id)[i].title)+'</p><button onclick="'+esc(action(u?'readUnit':'lessonPage',c.id,i))+'">'+(studied(c.id)||db.reading?.[c.id]!=null?'继续学习':'开始学习')+symbol('arrow')+'</button></div>'+studyArt+'</section>'+
  '<section class="overview panel">'+row('<h2>考试进度</h2>'+btn('查看考程 →','planPage()','push plain'))+
  '<div class="summary"><div class="dial" style="--pct:'+pct+'%"><strong>'+pct+'%</strong><small>已通过</small></div><div class="summaryList">'+[['笔试',tally(0,15),15],['实践',tally(15,20),5]].map(([t,n,max])=>row(t+'<b class="push">'+n+' / '+max+'</b>')+'<div class="meter"><i style="width:'+n*100/max+'%"></i></div>').join('')+'</div></div></section></div>'
 }
@@ -3886,7 +3986,7 @@ function records(cid=''){
 function courseSelect(id,attr='',any=''){
  return '<select id="subject" aria-label="所属课程" '+attr+'>'+(any?'<option value="">'+any+'</option>':'')+courses().map(c=>'<option value="'+esc(c.id)+'" '+(id===c.id?'selected':'')+'>'+esc(c.id+' '+c.name)+'</option>').join('')+'</select>'
 }
-const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.5.0", "date": "2026-12-16", "notes": ["首考四门增加 31 章、102 节系统教程，每节配例题和自测。原有五节复习和练习保留。", "高级语言程序设计配 34 个可下载的 C/C++ 示例与运行结果。", "学习记录在本机使用 SQLite 保存，支持导出数据库和 JSON 备份。网页版后台更新课程与题库。"]}
+const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.5.1", "date": "2026-12-16", "notes": ["不同笔记和答卷可跨标签页合并，写入冲突时暂停保存并提供副本下载。", "修正逻辑或表达式判分和链表例题输出。", "首页支持继续最近阅读的课程，速记汇总增加系统教程笔记和章节直达入口。"]}
 const repoURL='https://github.com/'+buildInfo.project
 const releaseAPI='https://api.github.com/repos/'+buildInfo.project+'/releases/latest'
 const tagPattern=/^v(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
@@ -4055,7 +4155,7 @@ function planPage(up=true){
 const demo='单选｜2｜示例知识点｜一周有几天？｜5；6；7；8｜C｜一周从周一到周日，共七天。\n多选｜3｜示例知识点｜选出偶数。｜1；2；3；4｜BD｜偶数能被 2 整除。\n判断｜1｜示例知识点｜一年有十二个月。｜｜正确｜十二个月组成一年。\n填空｜2｜示例知识点｜一小时有多少分钟？｜｜60|六十｜一小时等于六十分钟。\n简答｜5｜示例知识点｜简述你计划如何安排复习。｜｜列出时间、目标和反馈方法。｜可结合每周可用时间回答。'
 function importer(cid=''){
  tempImport=null
- dialog('导入试卷','<label>所属课程'+courseSelect(cid||current)+'</label><label>试卷名称<input id="title" placeholder="如 2027 年 4 月模拟卷一"></label><label>考试时长（分钟）<input id="mins" type="number" value="150" min="1" max="1440"></label><div class="tools">'+btn('下载 TXT 模板','saveFile("试卷模板",demo)')+btn('下载 JSON 模板','saveFile("试卷模板",JSON.stringify({title:"示例卷",minutes:30,qs:parseLines(demo)},null,2),"json")')+'</div><details><summary>查看题型和填写格式</summary><p>每题一行，七个字段用全角竖线分隔。题型｜分值｜知识点｜题干｜选项｜答案｜解析。选项用全角分号分隔。无选项留空。换行写成 \\n。多选答案如 AC，多种可接受的填空答案用半角 | 隔开。判断题答正确或错误。</p><p>'+kinds.join('、')+'</p><pre>'+esc(demo)+'</pre></details><label>打开本地 TXT 或 JSON 文件<input type="file" accept=".txt,.json" id="upl" onchange="readFile(this)"></label><label>也可以直接粘贴题目<textarea class="modalText" style="min-height:120px" id="payload" placeholder="题型｜分值｜知识点｜题干｜选项｜答案｜解析"></textarea></label><div id="preview"></div>',btn('检查并预览','preview()','solid push')+btn('确认导入','acceptImport()','solid').replace('<button','<button id="accept" hidden'))
+ dialog('导入试卷','<label>所属课程'+courseSelect(cid||current)+'</label><label>试卷名称<input id="title" placeholder="如 2027 年 4 月模拟卷一"></label><label>考试时长（分钟）<input id="mins" type="number" value="150" min="1" max="1440"></label><div class="tools">'+btn('下载 TXT 模板','saveFile("试卷模板",demo)')+btn('下载 JSON 模板','saveFile("试卷模板",JSON.stringify({title:"示例卷",minutes:30,qs:parseLines(demo)},null,2),"json")')+'</div><details><summary>查看题型和填写格式</summary><p>每题一行，七个字段用全角竖线分隔。题型｜分值｜知识点｜题干｜选项｜答案｜解析。选项用全角分号分隔。无选项留空。换行写成 \\n。多选答案如 AC，多种填空答案用单个 | 分隔。逻辑或直接写 x||y，按位或写 x\\|y。判断题答正确或错误。</p><p>'+kinds.join('、')+'</p><pre>'+esc(demo)+'</pre></details><label>打开本地 TXT 或 JSON 文件<input type="file" accept=".txt,.json" id="upl" onchange="readFile(this)"></label><label>也可以直接粘贴题目<textarea class="modalText" style="min-height:120px" id="payload" placeholder="题型｜分值｜知识点｜题干｜选项｜答案｜解析"></textarea></label><div id="preview"></div>',btn('检查并预览','preview()','solid push')+btn('确认导入','acceptImport()','solid').replace('<button','<button id="accept" hidden'))
  by('dialog').oninput=()=>{tempImport=null;if(by('accept')){by('accept').hidden=true;by('preview').innerHTML=''}}
 }
 async function readFile(el){
@@ -4142,22 +4242,35 @@ async function loadBackup(el){
  if(x.notebook)check(typeof x.notebook==='object'&&Object.values(x.notebook).every(v=>typeof v==='string'))
  if(x.learned)check(typeof x.learned==='object')
  for(const r of x.runs)if(r.module!=null)check(Number.isInteger(r.module)&&r.pid.startsWith('unit')&&lessons.get(pairs.get(r.pid).cid)?.[r.module])
+ if(x.recentCourse!=null)check(typeof x.recentCourse==='string')
  if(x.reading)check(typeof x.reading==='object'&&!Array.isArray(x.reading)&&Object.values(x.reading).every(Number.isInteger))
  if(x.plan)check(typeof x.plan==="object"&&!Array.isArray(x.plan));restoreData=x
  by('check').innerHTML='<p>可恢复 '+x.extra.length+' 份导入卷、'+x.runs.length+' 次记录。恢复将替换当前数据，请先备份。</p>'+btn('确认替换并恢复','recover()','wrong')
  }catch{by('check').textContent='文件校验失败，请选择本系统导出的完整备份。'}
 }
-function recover(){if(!restoreData)return;db=restoreData;restoreData=null;closeD();filter='';tab='全部';page='home';expire();save();home();msg('已恢复备份')}
+function recover(){if(!restoreData)return;db=restoreData;db.restoreId=uid();restoreData=null;closeD();filter='';tab='全部';page='home';session=null;save(true);expire();home()}
 
 
 const round=n=>Math.round(n*100)/100
 const values=(r,i)=>{let q=getPaper(r.pid).qs[i];return Array.from({length:Array.isArray(q.answer)?q.answer.length:1},(_,j)=>r.a[i]?.[j]||'')}
 const any=(r,i)=>values(r,i).some(a=>a.trim()),complete=(r,i)=>values(r,i).every(a=>a.trim())
 const norm=(a,t)=>a.normalize('NFKC').trim().replace(/\s*,\s*/g,',').replace(/\s+/g,t==='程序分析'?' ':'').replace(t==='程序填充'?/;$/:/$^/,'')
+// One pipe separates alternatives. Keep C/C++ || intact, and \| for a literal single pipe.
+function answerChoices(value){
+ const choices=[]
+ let token=''
+ for(let i=0;i<value.length;i++){
+  if(value[i]==='\\'&&value[i+1]==='|'&&(token||i+2===value.length)){token+='|';i++}
+  else if(value[i]!=='|')token+=value[i]
+  else if(value[i+1]==='|'){token+='||';i++}
+  else{choices.push(token);token=''}
+ }
+ return [...choices,token]
+}
 function grade(r,i){
  const q=getPaper(r.pid).qs[i],ans=values(r,i),want=[q.answer].flat(),unit=q.points/ans.length,g={got:0,lost:0,blank:0,pending:0,marks:[]}
  ans.forEach((a,j)=>{
- let k=!a.trim()?'blank':manual(q.type)?'pending':want[j].split('|').some(b=>norm(b,q.type)===norm(a,q.type))?'got':pickType(q.type)||q.type==='程序分析'||(/^\d+$/.test(want[j])&&q.type==='填空')?'lost':'pending'
+ let k=!a.trim()?'blank':manual(q.type)?'pending':answerChoices(want[j]).some(b=>norm(b,q.type)===norm(a,q.type))?'got':pickType(q.type)||q.type==='程序分析'||(/^\d+$/.test(want[j])&&q.type==='填空')?'lost':'pending'
  g[k]+=unit;g.marks.push({blank:'未答',pending:'待复核',got:'正确',lost:'错误'}[k])
  })
  if(r.scores?.[i]!=null){g.got=r.scores[i];g.lost=round(q.points-g.got);g.pending=g.blank=0;g.marks=['手动评分']}
@@ -4259,7 +4372,7 @@ function showQ(i,scroll=true){
  if(scroll)topPage()
 }
 function feedback(q,g,r,i){
- let ref=manual(q.type)?(q.answer?sourceCode(q.answer):'请参照评分要求人工核对'):Array.isArray(q.answer)?q.answer.map((v,j)=>'<p>第 '+(j+1)+' 空　'+esc(v.split('|')[0])+'　'+g.marks[j]+'</p>').join(''):esc(q.answer.split('|')[0])
+ let ref=manual(q.type)?(q.answer?sourceCode(q.answer):'请参照评分要求人工核对'):Array.isArray(q.answer)?q.answer.map((v,j)=>'<p>第 '+(j+1)+' 空　'+esc(answerChoices(v)[0])+'　'+g.marks[j]+'</p>').join(''):esc(answerChoices(q.answer)[0])
  return '<section id="feedback" class="analysis '+(g.pending?'waiting':g.lost?'bad':'')+'">'+row('<strong class="feedback">'+(r.scores?.[i]!=null?'手动评分 '+g.got+' 分':!any(r,i)?'未作答':g.pending?'待复核':g.blank?'未答完':g.lost?'回答有误':'回答正确')+'</strong>'+tag(q.topic,'push'))+
  (q.options?'<p>你的选择　'+esc(values(r,i)[0]||'未答')+'</p>':'')+'<div class="tiptext">参考答案　<b>'+ref+'</b></div><b>解题分析</b><p>'+esc(q.analysis||'本题没有附加解析，可下载答卷后发给我讲解。')+'</p>'+
  (exam.cid==='13013'&&Object.hasOwn(tips,q.topic)&&g.lost?'<p>复习建议　'+esc(tips[q.topic])+'</p>':'')+
