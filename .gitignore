@@ -10,3 +10,6 @@ desktop.ini
 /windows/bin/
 /windows/obj/
 *.sqlite*
+/windows/desktop/bin/
+/windows/desktop/obj/
+/windows/desktop/out/

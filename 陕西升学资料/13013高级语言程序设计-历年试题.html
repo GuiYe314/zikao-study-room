@@ -68,7 +68,7 @@ nav .plain{font-size:15px;padding:8px 14px}nav .plain.current{background:var(--l
 </style>
 <script>function syncTheme(){let t=document.documentElement.dataset.theme;document.documentElement.classList.toggle("themeNight",t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)}syncTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme)</script>
 <header><nav class="wrap"><button class="brand" onclick="home()"><span class="logo">习</span>自考练习室</button><span class="push"></span><span class="muted" id="save"></span><button class="plain" onclick="home()">课程</button><button class="plain" onclick="planPage()">考程</button><button class="plain" onclick="records()">记录</button><button class="plain" onclick="manage()">备份</button><button class="plain" onclick="versionCenter()">更新</button><select id="theme" aria-label="界面主题" onchange="theme(this.value)"><option value="auto">跟随系统</option><option value="dark">☾ 黑夜模式</option><option value="light">☀ 浅色模式</option></select></nav></header>
-<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.5.1</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
+<div class="wrap"><section id="app"></section><footer class="row"><span>自考 080901　·　本机离线保存</span><button class="soft small" onclick="versionCenter()">GitHub · v1.6.0</button><button class="push plain" onclick="info()">使用说明与题源</button></footer></div>
 <dialog id="library"></dialog><dialog id="zoom"></dialog><dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
 <script src="sql-wasm-inline.js"></script>
 <script src="textbooks.js"></script>
@@ -3986,7 +3986,7 @@ function records(cid=''){
 function courseSelect(id,attr='',any=''){
  return '<select id="subject" aria-label="所属课程" '+attr+'>'+(any?'<option value="">'+any+'</option>':'')+courses().map(c=>'<option value="'+esc(c.id)+'" '+(id===c.id?'selected':'')+'>'+esc(c.id+' '+c.name)+'</option>').join('')+'</select>'
 }
-const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.5.1", "date": "2026-12-16", "notes": ["不同笔记和答卷可跨标签页合并，写入冲突时暂停保存并提供副本下载。", "修正逻辑或表达式判分和链表例题输出。", "首页支持继续最近阅读的课程，速记汇总增加系统教程笔记和章节直达入口。"]}
+const buildInfo={"project": "GuiYe314/zikao-study-room", "version": "1.6.0", "date": "2026-12-16", "notes": ["新增 Windows x64 桌面版，安装一次即可离线学习。", "桌面版启动时和运行中每四小时检查更新，软件、课程和题库一起在后台下载，下次打开时自动应用。", "保留网页版、原启动器和离线包。首次迁移请从原版导出 JSON 备份，再在桌面版恢复。"]}
 const repoURL='https://github.com/'+buildInfo.project
 const releaseAPI='https://api.github.com/repos/'+buildInfo.project+'/releases/latest'
 const tagPattern=/^v(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
@@ -4028,8 +4028,8 @@ function versionCenter(){
  '<div id="updateStatus" role="status" aria-live="polite" class="muted">无需登录 GitHub，即可检查更新和下载。</div></div>'+
  '<div class="tools">'+btn('检查更新','checkRelease()','solid').replace('<button','<button id="checkReleaseBtn"')+link('/releases/latest','打开最新发布')+'</div>'+
  '<section id="releaseInfo" hidden></section>'+
- '<div id="manualUpdate" class="versionBox"><h3>保留学习进度</h3><p class="muted">网页版自动更新。首次从本地版切换，请先导出备份，再在网页版点「备份」恢复。ZIP 版需手动下载并解压。</p>'+
- btn('下载学习数据备份','backup()','soft full')+'<a id="directExe" class="solid full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room.exe">下载 Windows 版 · EXE ↗</a><a id="directUpdate" class="soft full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room-offline.zip">下载完整资料 · ZIP ↗</a><p class="muted">即使检查更新受限，也可以直接下载。</p></div>'+
+ '<div id="manualUpdate" class="versionBox"><h3>保留学习进度</h3><p class="muted">桌面版安装一次，后续自动更新。网页版与桌面版各自保存进度，切换前请导出 JSON 备份，再到新版点「备份」恢复。</p>'+
+ btn('下载学习数据备份','backup()','soft full')+'<a id="directDesktop" class="solid full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/ZikaoStudyRoomDesktop-win-Setup.exe">安装 Windows 桌面版 · x64 ↗</a><a id="directExe" class="soft full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room.exe">下载原网页启动器 · EXE ↗</a><a id="directUpdate" class="soft full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/latest/download/zikao-study-room-offline.zip">下载完整资料 · ZIP ↗</a><p class="muted">即使检查更新受限，也可以直接下载。</p></div>'+
  '<details><summary>本版内容与离线比较</summary><ul>'+buildInfo.notes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><label>手动输入发布标签<input id="remoteTag" maxlength="32" placeholder="例如 v1.6.0" oninput="compareTag(this.value)"></label><p id="compareResult" role="status"></p>'+link('/releases','更新记录')+'</details>')
  const d=by('dialog'),button=by('checkReleaseBtn')
  d.scrollTop=0
@@ -4047,7 +4047,7 @@ async function checkRelease(){
  const controller=new AbortController(),headers={Accept:'application/vnd.github+json'}
  b.controller=controller
  b.disabled=true;b.textContent='检查中…'
- out.hidden=true;out.replaceChildren();by('manualUpdate').hidden=false;by('directExe').hidden=by('directUpdate').hidden=false
+ out.hidden=true;out.replaceChildren();by('manualUpdate').hidden=false;by('directDesktop').hidden=by('directExe').hidden=by('directUpdate').hidden=false
  status.className='muted';status.textContent='正在获取最新正式版…'
  const timeout=setTimeout(()=>controller.abort(),15000)
  try{
@@ -4063,6 +4063,7 @@ async function checkRelease(){
   const delta=compareRelease(tag),name='zikao-study-room-'+tag+'-offline.zip'
   const assets=release.assets.filter(a=>a?.state==='uploaded'&&Number.isSafeInteger(a.size)&&a.size>0)
   const asset=assets.find(a=>a.name===name||a.name==='zikao-study-room-offline.zip')
+  const desktop=assets.find(a=>a.name==='ZikaoStudyRoomDesktop-win-Setup.exe')
   const exe=assets.find(a=>a.name==='zikao-study-room.exe')
   status.className='stat'
   status.textContent=(delta>0?'发现新版本 ':delta===0?'已是最新正式版 ':'本机版本领先于最新发布 ')+tag
@@ -4070,21 +4071,22 @@ async function checkRelease(){
   out.innerHTML='<div class="versionBox"><h3>发布说明　'+tag+'</h3><p class="response" id="releaseText"></p><div id="getPackage"></div></div>'
   out.querySelector('#releaseText').textContent=String(release.body||'暂无更新说明。').slice(0,3500)
   const area=out.querySelector('#getPackage')
-  if(delta<0){by('directExe').hidden=by('directUpdate').hidden=true;area.textContent='为避免降级，已隐藏旧版下载。';return}
-  if(!asset&&!exe){by('directExe').hidden=by('directUpdate').hidden=true;area.textContent='发布页尚无完整离线包，可在最新发布中下载 Source code (zip)。';return}
+  if(delta<0){by('directDesktop').hidden=by('directExe').hidden=by('directUpdate').hidden=true;area.textContent='为避免降级，已隐藏旧版下载。';return}
+  if(!asset&&!exe&&!desktop){by('directDesktop').hidden=by('directExe').hidden=by('directUpdate').hidden=true;area.textContent='发布页尚无完整离线包，可在最新发布中下载 Source code (zip)。';return}
   by('manualUpdate').hidden=true
   const download=(file,id,label,style)=>file?'<a id="'+id+'" class="'+style+' full" target="_blank" rel="noopener noreferrer" href="'+repoURL+'/releases/download/'+tag+'/'+file.name+'">'+label+' · '+(file.size/1048576).toFixed(1)+' MB ↗</a>':''
-  area.innerHTML='<p class="muted">先结束考试并备份。Windows 版双击 EXE 即可打开。ZIP 版解压后打开 index.html，必要时从「备份」恢复。</p>'+
+  area.innerHTML='<p class="muted">先结束考试并备份。桌面版安装后自动更新。首次迁移请在桌面版恢复 JSON 备份。ZIP 版解压后打开 index.html，必要时从「备份」恢复。</p>'+
    btn('① 备份学习数据','backup()','soft full')+
-   download(exe,'exeDownload','下载 Windows 版 EXE','solid')+
-   download(asset,'zipDownload','下载完整资料 ZIP',exe?'soft':'solid')
-  const files=[asset,exe].filter(f=>f&&/^sha256:[0-9a-f]{64}$/i.test(f.digest))
+   download(desktop,'desktopDownload','安装 Windows 桌面版 x64','solid')+
+   download(exe,'exeDownload','下载原网页启动器',desktop?'soft':'solid')+
+   download(asset,'zipDownload','下载完整资料 ZIP',desktop||exe?'soft':'solid')
+  const files=[asset,exe,desktop].filter(f=>f&&/^sha256:[0-9a-f]{64}$/i.test(f.digest))
   if(files.length&&window.crypto?.subtle){
    area.insertAdjacentHTML('beforeend','<label>核验下载文件（可选）<input id="verifyZip" type="file" accept=".zip,.exe"></label><p role="status" id="zipStatus" class="muted">文件只在本机校验。</p>')
    area.querySelector('#verifyZip').onchange=e=>{
     const input=e.target,file=input.files[0],status=area.querySelector('#zipStatus')
     if(!file)return
-    const match=files.find(f=>file.name.toLowerCase().endsWith(f===exe?'.exe':'.zip'))
+    const match=files.find(f=>f.name.toLowerCase()===file.name.toLowerCase())||files.find(f=>f.size===file.size&&file.name.toLowerCase().endsWith(f===asset?'.zip':'.exe'))
     if(match)verifyReleaseFile(input,match,status)
     else{status.className='err';status.textContent='请选择本版提供校验的文件。';input.value=''}
    }

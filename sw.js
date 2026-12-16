@@ -1,11 +1,11 @@
 // Run python windows/web_assets.py after changing a course or the app.
 const prefix = 'zikao-study-room-'
 // manifest
-const bundle = prefix + 'a05351577c9c4c2cb2393d48'
+const bundle = prefix + 'b62adf1617f1dea41d065c57'
 const files = {
   "index.html": "sha256-HrMyr58D4JjmRkDwWdpf7aMeu9KzmA+sddxpvkE+0sM=",
   "陕西升学资料/13013高级语言程序设计-16周学习卡.html": "sha256-ES106vfaF/qrTbaGUl4lmZDOzEIiR3SnD4PzGtEmOpk=",
-  "陕西升学资料/13013高级语言程序设计-历年试题.html": "sha256-YSoS0hwxfqfgElh5GEMaJpYg8ejCTGYq1w8wGfjeh54=",
+  "陕西升学资料/13013高级语言程序设计-历年试题.html": "sha256-XcHju3kSEog59bQnvt7e2UQp2NyKbg/Rp5gLCqHfnY0=",
   "陕西升学资料/2027西电硕士专业目录.pdf": "sha256-YOP3OEwCrPbDmgvgn2Ki+F95csBc07NmaErY7pmiHsE=",
   "陕西升学资料/2027西电硕士招生简章.pdf": "sha256-+x0m6Imz0Kam6ud+9+fNwkKcQ4MP5HkzbItMI25++QI=",
   "陕西升学资料/2027西邮836数字电路逻辑设计大纲.pdf": "sha256-vU+xT+ni/ugLP3Y/OWrTfKRGQkizeBDPzMsNix+niWI=",
